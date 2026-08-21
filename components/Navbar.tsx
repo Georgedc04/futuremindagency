@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -10,7 +10,7 @@ import {
   ArrowRight,
   Sparkles,
 } from "lucide-react";
-import LogoWhite from "./LogoWhite";
+import Logo from "@/components/Logo";
 
 interface NavLink {
   label: string;
@@ -18,63 +18,77 @@ interface NavLink {
 }
 
 const navLinks: NavLink[] = [
-  { label: "Home", href: "#home" },
-  { label: "Services", href: "#services" },
-  { label: "Case Studies", href: "#case-studies" },
-  { label: "Why Us", href: "#why-us" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "/" },
+  { label: "Services", href: "/#services" },
+  { label: "Case Studies", href: "/#case-studies" },
+  { label: "Why Us", href: "/#why-us" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
+  // RAF-throttled scroll handler to prevent mobile frame drops
   useEffect(() => {
+    let ticking = false;
+
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 30);
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          setIsScrolled(window.scrollY > 25);
+          ticking = false;
+        });
+        ticking = true;
+      }
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Lock body scroll smoothly
   useEffect(() => {
-    document.body.style.overflow = mobileMenuOpen ? "hidden" : "";
+    if (mobileMenuOpen) {
+      document.documentElement.style.overflow = "hidden";
+      document.body.style.overflow = "hidden";
+    } else {
+      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
+    }
+
     return () => {
+      document.documentElement.style.overflow = "";
       document.body.style.overflow = "";
     };
   }, [mobileMenuOpen]);
 
+  const closeMenu = useCallback(() => setMobileMenuOpen(false), []);
+
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 w-full pointer-events-none transition-all duration-500 ${
-          isScrolled ? "pt-3.5 sm:pt-4" : "pt-5 sm:pt-6"
+        className={`fixed inset-x-0 top-0 z-50 w-full transition-all duration-300 ease-out ${
+          isScrolled ? "pt-3 sm:pt-4" : "pt-4 sm:pt-6"
         }`}
       >
-        <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-6 sm:px-10">
+        <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-4 sm:px-8 lg:px-12">
           
-          {/* Scroll-Folding Capsule */}
-          <motion.div
-            layout
-            transition={{
-              type: "spring",
-              stiffness: 380,
-              damping: 32,
-            }}
-            className={`pointer-events-auto flex items-center transition-all duration-500 ${
+          {/* Main Navigation Bar */}
+          <div
+            className={`flex items-center transition-all duration-300 ease-out transform-gpu ${
               isScrolled
-                ? "rounded-full border border-white/15 bg-[#03060d]/85 px-4 py-2 backdrop-blur-2xl shadow-2xl shadow-black/60 hover:border-white/30"
-                : "w-full justify-between"
+                ? "w-auto rounded-full border border-slate-200/80 bg-white/90 px-3.5 py-1.5 shadow-lg shadow-slate-200/50 backdrop-blur-md"
+                : "w-full justify-between bg-transparent"
             }`}
           >
-            {/* Logo (Always Visible & Wraps cleanly when scrolled) */}
+            {/* Collapsible Brand Logo */}
             <Link
               href="/"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex shrink-0 items-center transition-opacity hover:opacity-90 active:scale-95"
+              onClick={closeMenu}
+              className="flex shrink-0 items-center transition-transform hover:opacity-90 active:scale-95"
             >
-              <LogoWhite
+              <Logo
                 width={34}
                 height={34}
                 collapsed={isScrolled}
@@ -82,68 +96,60 @@ export default function Navbar() {
               />
             </Link>
 
-            {/* Desktop Navigation Links (Folds away on scroll) */}
-            <AnimatePresence mode="wait">
-              {!isScrolled && (
-                <motion.nav
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.2 }}
-                  className="hidden items-center gap-8 md:flex"
+            {/* Desktop Navigation Links */}
+            <nav
+              className={`hidden items-center transition-all duration-300 md:flex ${
+                isScrolled
+                  ? "pointer-events-none max-w-0 opacity-0 overflow-hidden"
+                  : "max-w-xl gap-8 opacity-100"
+              }`}
+            >
+              {navLinks.map((link) => (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  className="group relative py-1 text-xs font-semibold text-slate-700 transition-colors duration-200 hover:text-[#1262af] lg:text-sm"
                 >
-                  {navLinks.map((link) => (
-                    <Link
-                      key={link.label}
-                      href={link.href}
-                      className="group relative py-1.5 text-xs lg:text-sm font-medium text-slate-300 transition-colors duration-200 hover:text-white"
-                    >
-                      {link.label}
-                      <span className="absolute bottom-0 left-0 h-0.5 w-0 rounded-full bg-blue-500 transition-all duration-300 group-hover:w-full" />
-                    </Link>
-                  ))}
-                </motion.nav>
-              )}
-            </AnimatePresence>
+                  {link.label}
+                  <span className="absolute bottom-0 left-0 h-0.5 w-0 rounded-full bg-[#1262af] transition-all duration-300 group-hover:w-full" />
+                </Link>
+              ))}
+            </nav>
 
-            {/* Desktop Actions (Folds away on scroll) */}
-            <AnimatePresence mode="wait">
-              {!isScrolled && (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.2 }}
-                  className="hidden items-center gap-4 sm:flex"
-                >
-                  <a
-                    href="tel:+211920000000"
-                    className="hidden items-center gap-2 text-xs text-slate-300 transition-colors hover:text-blue-400 lg:flex"
-                  >
-                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/5 text-blue-400">
-                      <Phone className="h-3 w-3" />
-                    </span>
-                    <span className="font-mono text-[11px]">+211 920 000 000</span>
-                  </a>
+            {/* Desktop Actions */}
+            <div
+              className={`hidden items-center transition-all duration-300 sm:flex ${
+                isScrolled
+                  ? "pointer-events-none max-w-0 opacity-0 overflow-hidden"
+                  : "gap-4 opacity-100"
+              }`}
+            >
+              <a
+                href="tel:+211920000000"
+                className="hidden items-center gap-2 text-xs font-medium text-slate-700 transition-colors hover:text-[#1262af] lg:flex"
+              >
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-50 text-[#1262af]">
+                  <Phone className="h-3.5 w-3.5" />
+                </span>
+                <span className="font-mono text-xs">+211 920 000 000</span>
+              </a>
 
-                  <Link
-                    href="#contact"
-                    className="group inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-xs font-semibold text-white shadow-lg shadow-blue-600/25 transition-all duration-300 hover:bg-blue-500 active:scale-95"
-                  >
-                    <span>Book a Consultation</span>
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-                  </Link>
-                </motion.div>
-              )}
-            </AnimatePresence>
+              <Link
+                href="/#contact"
+                className="group inline-flex items-center gap-2 rounded-full bg-[#1262af] px-5 py-2.5 text-xs font-bold text-white shadow-md shadow-[#1262af]/25 transition-all duration-300 hover:bg-blue-600 active:scale-95"
+              >
+                <span>Book a Consultation</span>
+                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
+            </div>
 
-            {/* Mobile Menu Toggle (Visible in Unscrolled State) */}
+            {/* Mobile Actions Inside Unscrolled State */}
             {!isScrolled && (
               <div className="flex items-center gap-2 md:hidden">
                 <Link
-                  href="#contact"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="rounded-full bg-blue-600 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-blue-500"
+                  href="/#contact"
+                  onClick={closeMenu}
+                  className="rounded-full bg-[#1262af] px-3.5 py-1.5 text-xs font-bold text-white shadow-xs transition-colors hover:bg-blue-600"
                 >
                   Contact
                 </Link>
@@ -152,63 +158,63 @@ export default function Navbar() {
                   type="button"
                   onClick={() => setMobileMenuOpen(true)}
                   aria-label="Open menu"
-                  className="flex h-9 w-9 items-center justify-center rounded-full bg-white/5 text-slate-300 backdrop-blur-md transition-all hover:bg-white/10 hover:text-white active:scale-95"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white/90 text-slate-800 shadow-xs transition-colors hover:bg-slate-50 active:scale-95"
                 >
-                  <Menu className="h-4.5 w-4.5" />
+                  <Menu className="h-4 w-4" />
                 </button>
               </div>
             )}
-          </motion.div>
+          </div>
 
-          {/* Floating Mobile Trigger When Scrolled */}
+          {/* Floating Mobile Trigger when Scrolled */}
           {isScrolled && (
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open menu"
-              className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#03060d]/85 text-slate-300 backdrop-blur-2xl shadow-xl shadow-black/60 transition-all hover:bg-white/10 hover:text-white active:scale-95 md:hidden"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200/80 bg-white/90 text-slate-800 shadow-lg shadow-slate-200/50 backdrop-blur-md transition-all hover:bg-slate-50 active:scale-95 md:hidden"
             >
-              <Menu className="h-4.5 w-4.5" />
+              <Menu className="h-4 w-4" />
             </button>
           )}
 
         </div>
       </header>
 
-      {/* Full-Screen Phone Dimmer Overlay & Drawer */}
+      {/* Mobile Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <>
-            {/* 1. Full-Screen Backdrop Dimmer */}
+            {/* Backdrop Dimmer */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
-              onClick={() => setMobileMenuOpen(false)}
-              className="fixed inset-0 z-50 bg-black/80 backdrop-blur-lg md:hidden"
+              transition={{ duration: 0.2 }}
+              onClick={closeMenu}
+              className="fixed inset-0 z-50 bg-slate-950/40 backdrop-blur-sm md:hidden"
             />
 
-            {/* 2. Slide-In Mobile Menu Panel */}
+            {/* Mobile Menu Panel */}
             <motion.div
-              initial={{ opacity: 0, y: -24, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -24, scale: 0.96 }}
-              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-              className="fixed inset-x-4 top-5 z-50 max-h-[calc(100vh-2.5rem)] overflow-y-auto rounded-3xl border border-white/15 bg-[#06080e]/95 p-6 shadow-2xl backdrop-blur-3xl md:hidden"
+              initial={{ opacity: 0, y: -16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -16 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
+              className="fixed inset-x-4 top-4 z-50 max-h-[calc(100vh-2rem)] overflow-y-auto rounded-3xl border border-slate-200 bg-white p-6 text-slate-900 shadow-2xl transform-gpu md:hidden"
             >
               {/* Header */}
-              <div className="mb-5 flex items-center justify-between border-b border-white/10 pb-4">
-                <div className="flex items-center gap-2 text-xs text-slate-300">
-                  <Sparkles className="h-3.5 w-3.5 text-blue-400" />
-                  <span>Healthcare Growth Agency</span>
+              <div className="mb-4 flex items-center justify-between border-b border-slate-100 pb-3">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#1262af]">
+                  <Sparkles className="h-3.5 w-3.5" />
+                  <span className="text-xs">Healthcare Growth Agency</span>
                 </div>
 
                 <button
                   type="button"
-                  onClick={() => setMobileMenuOpen(false)}
+                  onClick={closeMenu}
                   aria-label="Close menu"
-                  className="flex h-8 w-8 items-center justify-center rounded-full bg-white/5 text-slate-400 hover:bg-white/10 hover:text-white"
+                  className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 active:scale-95"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -220,29 +226,29 @@ export default function Navbar() {
                   <Link
                     key={link.label}
                     href={link.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center justify-between rounded-2xl px-4 py-3 text-sm font-medium text-slate-200 transition-all hover:bg-white/5 hover:text-white"
+                    onClick={closeMenu}
+                    className="flex items-center justify-between rounded-xl px-3.5 py-3 text-sm font-semibold text-slate-700 transition-colors hover:bg-blue-50 hover:text-[#1262af]"
                   >
                     <span>{link.label}</span>
-                    <ArrowRight className="h-4 w-4 text-slate-500" />
+                    <ArrowRight className="h-4 w-4 text-slate-400" />
                   </Link>
                 ))}
               </nav>
 
-              {/* CTAs */}
-              <div className="mt-5 flex flex-col gap-2.5 border-t border-white/10 pt-5">
+              {/* Actions */}
+              <div className="mt-4 flex flex-col gap-2.5 border-t border-slate-100 pt-4">
                 <a
                   href="tel:+211920000000"
-                  className="flex items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 py-3 text-xs text-slate-200 transition-colors hover:bg-white/10"
+                  className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 py-3 text-xs font-medium text-slate-800 transition-colors hover:border-[#1262af] hover:bg-white"
                 >
-                  <Phone className="h-3.5 w-3.5 text-blue-400" />
-                  <span className="font-mono">+211 920 000 000</span>
+                  <Phone className="h-3.5 w-3.5 text-[#1262af]" />
+                  <span className="font-mono text-xs">+211 920 000 000</span>
                 </a>
 
                 <Link
-                  href="#contact"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center justify-center gap-2 rounded-full bg-blue-600 py-3.5 text-xs font-semibold text-white shadow-lg shadow-blue-600/25 transition-all hover:bg-blue-500"
+                  href="/#contact"
+                  onClick={closeMenu}
+                  className="flex items-center justify-center gap-1.5 rounded-xl bg-[#1262af] py-3 text-xs font-bold text-white shadow-md shadow-[#1262af]/25 transition-all hover:bg-blue-600 active:scale-98"
                 >
                   <span>Book a Consultation</span>
                   <ArrowRight className="h-3.5 w-3.5" />

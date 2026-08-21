@@ -59,9 +59,9 @@ export default function LiveAppointmentSection() {
       id="live-appointments"
       className="relative flex min-h-screen w-full flex-col justify-center overflow-hidden bg-white px-3 py-8 sm:px-8 sm:py-10 lg:px-12"
     >
-      {/* Background Soft Ambient Light */}
+      {/* Background Soft Glow - GPU Accelerated */}
       <div className="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center">
-        <div className="h-95 w-162.5 rounded-full bg-[#1262af]/5 blur-[140px]" />
+        <div className="h-80 w-140 rounded-full bg-[#1262af]/5 blur-3xl transform-gpu sm:h-95 sm:w-162.5" />
       </div>
 
       <div className="mx-auto my-auto flex w-full max-w-7xl flex-col justify-center">
@@ -80,7 +80,7 @@ export default function LiveAppointmentSection() {
           {/* Left Column: Dark Blue Interactive Calendar Console */}
           <div className="relative overflow-hidden rounded-xl bg-[#040816] p-2.5 text-white shadow-2xl shadow-blue-950/30 sm:rounded-3xl sm:p-8 lg:p-10">
             {/* Ambient Corner Glow */}
-            <div className="pointer-events-none absolute -right-12 -top-12 h-28 w-28 rounded-full bg-[#1262af]/25 blur-2xl sm:h-56 sm:w-56" />
+            <div className="pointer-events-none absolute -right-12 -top-12 h-28 w-28 rounded-full bg-[#1262af]/25 blur-xl transform-gpu sm:h-56 sm:w-56" />
 
             {/* Doctor Info & Status */}
             <div className="relative z-10">
@@ -102,7 +102,7 @@ export default function LiveAppointmentSection() {
                     initial={{ opacity: 0, y: 3 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -3 }}
-                    transition={{ duration: 0.25 }}
+                    transition={{ duration: 0.2 }}
                   >
                     <h3 className="truncate text-[10px] font-bold leading-tight text-white sm:text-lg lg:text-xl">
                       {current.doctor}
@@ -144,6 +144,7 @@ export default function LiveAppointmentSection() {
                       {isSelected && (
                         <motion.div
                           layoutId="activeDayIndicator"
+                          transition={{ type: "spring", stiffness: 450, damping: 35 }}
                           className="absolute -bottom-0.5 h-0.5 w-2 rounded-full bg-white sm:h-1 sm:w-5"
                         />
                       )}
@@ -191,17 +192,19 @@ export default function LiveAppointmentSection() {
             </div>
           </div>
 
-          {/* Right Column: Visual Booking System Mockup */}
+          {/* Right Column: Optimized Visual Booking System Mockup */}
           <div className="relative flex items-center justify-center">
-            <div className="pointer-events-none absolute -inset-4 rounded-full bg-[#1262af]/10 blur-2xl sm:-inset-8 sm:blur-3xl" />
+            <div className="pointer-events-none absolute -inset-4 rounded-full bg-[#1262af]/10 blur-xl transform-gpu sm:-inset-8 sm:blur-2xl" />
             <Image
               src="/services/appointment.png"
               alt="Live doctor appointment calendar UI"
               width={750}
               height={600}
-              unoptimized
+              priority
+              sizes="(max-width: 640px) 45vw, (max-width: 1024px) 40vw, 550px"
+              quality={80}
               draggable={false}
-              className="pointer-events-none relative z-10 h-auto max-h-[60vh] w-full select-none object-contain drop-shadow-md transition-transform duration-700 hover:scale-[1.02]"
+              className="pointer-events-none relative z-10 h-auto max-h-[60vh] w-full select-none object-contain drop-shadow-md"
             />
           </div>
         </div>

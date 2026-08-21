@@ -31,53 +31,68 @@ export default function ContactSection() {
   });
 
   useEffect(() => {
-    let isMounted = true;
+    let active = true;
+    let timerId: NodeJS.Timeout;
     const current = patientPresets[presetIndex];
-    let nameStr = "";
-    let contactStr = "";
-    let serviceStr = "";
 
-    const typeTimer = setInterval(() => {
-      if (!isMounted) return;
+    let nameLen = 0;
+    let contactLen = 0;
+    let serviceLen = 0;
 
-      if (nameStr.length < current.name.length) {
-        nameStr = current.name.slice(0, nameStr.length + 1);
-        setDisplayedValues((prev) => ({ ...prev, name: nameStr }));
-      } else if (contactStr.length < current.contact.length) {
-        contactStr = current.contact.slice(0, contactStr.length + 1);
-        setDisplayedValues((prev) => ({ ...prev, contact: contactStr }));
-      } else if (serviceStr.length < current.service.length) {
-        serviceStr = current.service.slice(0, serviceStr.length + 1);
-        setDisplayedValues((prev) => ({ ...prev, service: serviceStr }));
+    const step = () => {
+      if (!active) return;
+
+      if (nameLen < current.name.length) {
+        nameLen++;
+        setDisplayedValues((prev) => ({
+          ...prev,
+          name: current.name.slice(0, nameLen),
+        }));
+        timerId = setTimeout(step, 35);
+      } else if (contactLen < current.contact.length) {
+        contactLen++;
+        setDisplayedValues((prev) => ({
+          ...prev,
+          contact: current.contact.slice(0, contactLen),
+        }));
+        timerId = setTimeout(step, 35);
+      } else if (serviceLen < current.service.length) {
+        serviceLen++;
+        setDisplayedValues((prev) => ({
+          ...prev,
+          service: current.service.slice(0, serviceLen),
+        }));
+        timerId = setTimeout(step, 35);
       } else {
-        clearInterval(typeTimer);
-
-        setTimeout(() => {
-          if (!isMounted) return;
+        timerId = setTimeout(() => {
+          if (!active) return;
           setDisplayedValues({ name: "", contact: "", service: "" });
           setPresetIndex((prev) => (prev + 1) % patientPresets.length);
         }, 3000);
       }
-    }, 45);
+    };
+
+    timerId = setTimeout(step, 35);
 
     return () => {
-      isMounted = false;
-      clearInterval(typeTimer);
+      active = false;
+      clearTimeout(timerId);
     };
   }, [presetIndex]);
+
+  const activePreset = patientPresets[presetIndex];
 
   return (
     <section
       id="deliverables"
       className="relative flex min-h-screen w-full flex-col justify-center overflow-hidden bg-white px-3 py-8 sm:px-8 sm:py-10 lg:px-12"
     >
-      {/* Background Soft Glow */}
+      {/* Background Soft Glow - GPU Accelerated */}
       <div className="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center">
-        <div className="h-95 w-162.5 rounded-full bg-[#1262af]/5 blur-[140px]" />
+        <div className="h-80 w-140 rounded-full bg-[#1262af]/5 blur-3xl transform-gpu sm:h-95 sm:w-162.5" />
       </div>
 
       <div className="mx-auto my-auto flex w-full max-w-7xl flex-col justify-center">
-        
         {/* Section Header */}
         <div className="mx-auto mb-4 max-w-2xl text-center sm:mb-10 lg:mb-12">
           <span className="text-[8.5px] font-bold uppercase tracking-[0.2em] text-[#1262af] sm:text-xs">
@@ -90,26 +105,26 @@ export default function ContactSection() {
 
         {/* 2-Column Split Content */}
         <div className="grid grid-cols-2 items-center gap-2.5 sm:gap-10 lg:gap-16">
-          
-          {/* Left Column: Visual Image */}
+          {/* Left Column: Optimized Visual Image */}
           <div className="relative flex items-center justify-center">
-            <div className="pointer-events-none absolute -inset-4 rounded-full bg-[#1262af]/10 blur-2xl sm:-inset-8 sm:blur-3xl" />
+            <div className="pointer-events-none absolute -inset-4 rounded-full bg-[#1262af]/10 blur-xl transform-gpu sm:-inset-8 sm:blur-2xl" />
             <Image
               src="/services/contact.png"
               alt="Healthcare patient booking interface"
               width={750}
               height={600}
-              unoptimized
+              priority
+              sizes="(max-width: 640px) 45vw, (max-width: 1024px) 40vw, 550px"
+              quality={80}
               draggable={false}
-              className="pointer-events-none relative z-10 h-auto max-h-[60vh] w-full select-none object-contain drop-shadow-md transition-transform duration-700 hover:scale-[1.02]"
+              className="pointer-events-none relative z-10 h-auto max-h-[60vh] w-full select-none object-contain drop-shadow-md"
             />
           </div>
 
           {/* Right Column: Clean Dark Blue Contact UI */}
           <div className="relative overflow-hidden rounded-xl bg-[#040816] p-2.5 text-white shadow-2xl shadow-blue-950/30 sm:rounded-3xl sm:p-8 lg:p-10">
-            
             {/* Subtle Ambient Flare */}
-            <div className="pointer-events-none absolute -right-12 -top-12 h-28 w-28 rounded-full bg-[#1262af]/25 blur-2xl sm:h-56 sm:w-56" />
+            <div className="pointer-events-none absolute -right-12 -top-12 h-28 w-28 rounded-full bg-[#1262af]/25 blur-xl transform-gpu sm:h-56 sm:w-56" />
 
             {/* Sub-Heading */}
             <div className="relative z-10">
@@ -124,14 +139,13 @@ export default function ContactSection() {
 
             {/* Minimal Form with Live Typing */}
             <div className="relative z-10 mt-2 space-y-1.5 sm:mt-6 sm:space-y-3.5">
-              
               {/* Input 1: Name */}
               <div>
                 <div className="relative flex h-6.5 w-full items-center rounded-md border border-white/10 bg-white/4 px-2 text-[8px] text-white backdrop-blur-md sm:h-11 sm:rounded-xl sm:px-4 sm:text-sm">
                   <span className="font-medium text-slate-100">
                     {displayedValues.name}
                   </span>
-                  {displayedValues.name.length < patientPresets[presetIndex].name.length && (
+                  {displayedValues.name.length < activePreset.name.length && (
                     <span className="ml-0.5 inline-block h-2.5 w-0.5 animate-pulse bg-[#1262af] sm:h-4" />
                   )}
                   {displayedValues.name === "" && (
@@ -146,12 +160,12 @@ export default function ContactSection() {
                   <span className="font-mono text-[8px] text-slate-100 sm:text-sm">
                     {displayedValues.contact}
                   </span>
-                  {displayedValues.name.length === patientPresets[presetIndex].name.length &&
-                    displayedValues.contact.length < patientPresets[presetIndex].contact.length && (
+                  {displayedValues.name.length === activePreset.name.length &&
+                    displayedValues.contact.length < activePreset.contact.length && (
                       <span className="ml-0.5 inline-block h-2.5 w-0.5 animate-pulse bg-[#1262af] sm:h-4" />
                     )}
                   {displayedValues.contact === "" && (
-                    <span className="text-slate-500 font-sans">Phone or Email</span>
+                    <span className="font-sans text-slate-500">Phone or Email</span>
                   )}
                 </div>
               </div>
@@ -162,8 +176,8 @@ export default function ContactSection() {
                   <span className="font-medium text-slate-100">
                     {displayedValues.service}
                   </span>
-                  {displayedValues.contact.length === patientPresets[presetIndex].contact.length &&
-                    displayedValues.service.length < patientPresets[presetIndex].service.length && (
+                  {displayedValues.contact.length === activePreset.contact.length &&
+                    displayedValues.service.length < activePreset.service.length && (
                       <span className="ml-0.5 inline-block h-2.5 w-0.5 animate-pulse bg-[#1262af] sm:h-4" />
                     )}
                   {displayedValues.service === "" && (
@@ -182,13 +196,9 @@ export default function ContactSection() {
                   <ArrowRight className="h-2.5 w-2.5 transition-transform duration-200 group-hover:translate-x-0.5 sm:h-3.5 sm:w-3.5" />
                 </a>
               </div>
-
             </div>
-
           </div>
-
         </div>
-
       </div>
     </section>
   );
