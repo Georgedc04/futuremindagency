@@ -6,67 +6,172 @@ import {
   Sparkles, 
   TrendingUp, 
   ArrowUpRight, 
-  CheckCircle2 
+  CheckCircle2,
+  LucideIcon 
 } from "lucide-react";
 
-const services = [
-  {
-    id: "01",
-    title: "Medical Website",
-    tagline: "Make Booking Easy",
-    description:
-      "A professional, fast website that helps patients find your clinic, learn about your services, and book appointments easily.",
-    icon: Globe,
-    highlights: [
-      "Fast on phones",
-      "Easy appointment booking",
-      "Doctor & clinic information",
-    ],
-  },
-  {
-    id: "02",
-    title: "Patient Lead Generation",
-    tagline: "Get More Patients",
-    description:
-      "We help your clinic appear when people search for medical services and turn those searches into calls and enquiries.",
-    icon: Target,
-    highlights: [
-      "Google visibility",
-      "More patient enquiries",
-      "Reach people nearby",
-    ],
-  },
-  {
-    id: "03",
-    title: "Social Media",
-    tagline: "Build Trust Online",
-    description:
-      "We create useful and professional content that keeps your clinic visible and helps patients trust your services.",
-    icon: Sparkles,
-    highlights: [
-      "Health tips & posts",
-      "Clinic & doctor content",
-      "Patient reviews",
-    ],
-  },
-  {
-    id: "04",
-    title: "Growth Strategy",
-    tagline: "Grow Your Practice",
-    description:
-      "A simple digital growth plan that helps you attract more patients, improve bookings, and keep your clinic growing.",
-    icon: TrendingUp,
-    highlights: [
-      "Appointment reminders",
-      "Fewer missed bookings",
-      "Monthly growth reports",
-    ],
-  },
-];
+export type Language = "en" | "ar";
 
-export default function Services() {
+interface ServicesProps {
+  language?: Language;
+}
+
+interface ServiceItem {
+  id: string;
+  title: string;
+  tagline: string;
+  description: string;
+  icon: LucideIcon;
+  highlights: string[];
+}
+
+const translations: Record<
+  Language,
+  {
+    tag: string;
+    headline: string;
+    headlineHighlight: string;
+    subtitle: string;
+    learnMore: string;
+    services: ServiceItem[];
+  }
+> = {
+  en: {
+    tag: "Our Services",
+    headline: "Everything you need to",
+    headlineHighlight: "grow online.",
+    subtitle:
+      "We handle your website, online presence, and patient booking so you can focus entirely on patient care.",
+    learnMore: "Learn More",
+    services: [
+      {
+        id: "01",
+        title: "Medical Website",
+        tagline: "Make Booking Easy",
+        description:
+          "A professional, fast website that helps patients find your clinic, learn about your services, and book appointments easily.",
+        icon: Globe,
+        highlights: [
+          "Fast on phones",
+          "Easy appointment booking",
+          "Doctor & clinic information",
+        ],
+      },
+      {
+        id: "02",
+        title: "Patient Lead Generation",
+        tagline: "Get More Patients",
+        description:
+          "We help your clinic appear when people search for medical services and turn those searches into calls and enquiries.",
+        icon: Target,
+        highlights: [
+          "Google visibility",
+          "More patient enquiries",
+          "Reach people nearby",
+        ],
+      },
+      {
+        id: "03",
+        title: "Social Media",
+        tagline: "Build Trust Online",
+        description:
+          "We create useful and professional content that keeps your clinic visible and helps patients trust your services.",
+        icon: Sparkles,
+        highlights: [
+          "Health tips & posts",
+          "Clinic & doctor content",
+          "Patient reviews",
+        ],
+      },
+      {
+        id: "04",
+        title: "Growth Strategy",
+        tagline: "Grow Your Practice",
+        description:
+          "A simple digital growth plan that helps you attract more patients, improve bookings, and keep your clinic growing.",
+        icon: TrendingUp,
+        highlights: [
+          "Appointment reminders",
+          "Fewer missed bookings",
+          "Monthly growth reports",
+        ],
+      },
+    ],
+  },
+  ar: {
+    tag: "خدماتنا",
+    headline: "كل ما تحتاجه",
+    headlineHighlight: "للنمو عبر الإنترنت.",
+    subtitle:
+      "نحن نتولى موقعك وتواجدك الرقمي وحجز المرضى لتتفرغ تماماً لرعاية مرضاك.",
+    learnMore: "اعرف المزيد",
+    services: [
+      {
+        id: "01",
+        title: "موقع طبي",
+        tagline: "اجعل الحجز سهلاً",
+        description:
+          "موقع احترافي وسريع يساعد المرضى على العثور على عيادتك، والتعرف على خدماتك، وحجز المواعيد بسهولة.",
+        icon: Globe,
+        highlights: [
+          "سريع على الهواتف",
+          "حجز مواعيد سهل",
+          "معلومات الأطباء والعيادة",
+        ],
+      },
+      {
+        id: "02",
+        title: "استقطاب المرضى",
+        tagline: "احصل على المزيد من المرضى",
+        description:
+          "نساعد عيادتك على الظهور عندما يبحث الناس عن خدمات طبية وتحويل عمليات البحث هذه إلى مكالمات واستفسارات.",
+        icon: Target,
+        highlights: [
+          "الظهور على Google",
+          "المزيد من استفسارات المرضى",
+          "الوصول إلى الأشخاص القريبين",
+        ],
+      },
+      {
+        id: "03",
+        title: "وسائل التواصل الاجتماعي",
+        tagline: "بناء الثقة عبر الإنترنت",
+        description:
+          "ننشئ محتوى مفيداً واحترافياً يُبقي عيادتك مرئية ويساعد المرضى على الثقة بخدماتك.",
+        icon: Sparkles,
+        highlights: [
+          "نصائح ومنشورات صحية",
+          "محتوى للعيادة والأطباء",
+          "تقييمات وتجارب المرضى",
+        ],
+      },
+      {
+        id: "04",
+        title: "استراتيجية النمو",
+        tagline: "نمّ عيادتك",
+        description:
+          "خطة نمو رقمية بسيطة تساعدك على جذب المزيد من المرضى، وتحسين الحجوزات، وضمان استمرار نمو عيادتك.",
+        icon: TrendingUp,
+        highlights: [
+          "تذكير بالمواعيد",
+          "تقليل المواعيد الفائتة",
+          "تقارير نمو شهرية",
+        ],
+      },
+    ],
+  },
+};
+
+export default function Services({ language = "en" }: ServicesProps) {
+  const isArabic = language === "ar";
+  const t = translations[language];
+
   return (
-    <section id="services" className="relative overflow-hidden bg-white py-16 sm:py-24 lg:py-32">
+    <section
+      id="services"
+      dir={isArabic ? "rtl" : "ltr"}
+      className="relative overflow-hidden bg-white py-16 sm:py-24 lg:py-32"
+    >
       {/* Background Soft Glow */}
       <div className="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center">
         <div className="h-80 w-140 rounded-full bg-[#1262af]/5 blur-3xl transform-gpu sm:h-95 sm:w-162.5" />
@@ -77,21 +182,21 @@ export default function Services() {
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#1262af] sm:text-xs">
-              Our Services
+              {t.tag}
             </span>
             <h2 className="mt-1.5 text-2xl font-extrabold tracking-[-0.03em] text-slate-950 sm:text-4xl lg:text-5xl">
-              Everything you need to <span className="text-[#1262af]">grow online.</span>
+              {t.headline} <span className="text-[#1262af]">{t.headlineHighlight}</span>
             </h2>
           </div>
 
           <p className="max-w-md text-xs leading-relaxed text-slate-600 sm:text-sm md:text-base">
-            We handle your website, online presence, and patient booking so you can focus entirely on patient care.
+            {t.subtitle}
           </p>
         </div>
 
         {/* 4 Services Grid */}
         <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:mt-16 lg:grid-cols-4">
-          {services.map((service) => {
+          {t.services.map((service) => {
             const Icon = service.icon;
 
             return (
@@ -120,7 +225,7 @@ export default function Services() {
                     </h3>
                   </div>
 
-                  {/* Plain English Description */}
+                  {/* Description */}
                   <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
                     {service.description}
                   </p>
@@ -145,8 +250,14 @@ export default function Services() {
                     href="#contact"
                     className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-900 transition-colors group-hover:text-[#1262af] sm:text-xs"
                   >
-                    <span>Learn More</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <span>{t.learnMore}</span>
+                    <ArrowUpRight
+                      className={`h-3.5 w-3.5 transition-transform duration-300 ${
+                        isArabic
+                          ? "-scale-x-100 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5"
+                          : "group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      }`}
+                    />
                   </a>
                 </div>
               </div>

@@ -5,63 +5,189 @@ import Image from "next/image";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
+export type Language = "en" | "ar";
+
+interface DeliverablesShowcaseProps {
+  language?: Language;
+}
+
 // Preset 1: Patient Inquiry Data
-const patientPresets = [
-  {
-    name: "Sarah Jenkins",
-    contact: "+1 (555) 382-9014",
-    service: "Dental Implants",
-  },
-  {
-    name: "Michael Torres",
-    contact: "m.torres@mail.com",
-    service: "Cardiology Screening",
-  },
-  {
-    name: "Elena Rostova",
-    contact: "+1 (555) 719-2044",
-    service: "Joint Assessment",
-  },
-];
+const patientPresetsByLang = {
+  en: [
+    {
+      name: "Sarah Jenkins",
+      contact: "+1 (555) 382-9014",
+      service: "Dental Implants",
+    },
+    {
+      name: "Michael Torres",
+      contact: "m.torres@mail.com",
+      service: "Cardiology Screening",
+    },
+    {
+      name: "Elena Rostova",
+      contact: "+1 (555) 719-2044",
+      service: "Joint Assessment",
+    },
+  ],
+  ar: [
+    {
+      name: "سارة أحمد",
+      contact: "+966 50 123 4567",
+      service: "زراعة الأسنان",
+    },
+    {
+      name: "محمد علي",
+      contact: "m.ali@mail.com",
+      service: "فحص القلب",
+    },
+    {
+      name: "مريم حسن",
+      contact: "+966 55 987 6543",
+      service: "تقييم المفاصل",
+    },
+  ],
+};
 
 // Preset 2: Live Doctor Calendar Data
-const weekDays = [
-  { day: 14, label: "Mon" },
-  { day: 15, label: "Tue" },
-  { day: 16, label: "Wed" },
-  { day: 17, label: "Thu" },
-  { day: 18, label: "Fri" },
-  { day: 19, label: "Sat" },
-];
+const weekDaysByLang = {
+  en: [
+    { day: 14, label: "Mon" },
+    { day: 15, label: "Tue" },
+    { day: 16, label: "Wed" },
+    { day: 17, label: "Thu" },
+    { day: 18, label: "Fri" },
+    { day: 19, label: "Sat" },
+  ],
+  ar: [
+    { day: 14, label: "الإثنين" },
+    { day: 15, label: "الثلاثاء" },
+    { day: 16, label: "الأربعاء" },
+    { day: 17, label: "الخميس" },
+    { day: 18, label: "الجمعة" },
+    { day: 19, label: "السبت" },
+  ],
+};
 
-const schedulePresets = [
-  {
-    dayIndex: 0, // Mon 14
-    doctor: "Dr. Alexander Ross",
-    specialty: "Cardiology",
-    timeSlots: ["09:30 AM", "02:00 PM", "04:30 PM"],
-    selectedSlot: "04:30 PM",
-    mode: "Live Video Consultation",
-  },
-  {
-    dayIndex: 2, // Wed 16
-    doctor: "Dr. Emily Vance",
-    specialty: "Pediatrics",
-    timeSlots: ["10:15 AM", "01:30 PM", "05:00 PM"],
-    selectedSlot: "10:15 AM",
-    mode: "In-Clinic Visit",
-  },
-  {
-    dayIndex: 4, // Fri 18
-    doctor: "Dr. Marcus Chen",
-    specialty: "Dermatology",
-    timeSlots: ["11:00 AM", "02:45 PM", "04:15 PM"],
-    selectedSlot: "02:45 PM",
-    mode: "Priority Telehealth Call",
-  },
-];
+const schedulePresetsByLang = {
+  en: [
+    {
+      dayIndex: 0,
+      doctor: "Dr. Alexander Ross",
+      specialty: "Cardiology",
+      timeSlots: ["09:30 AM", "02:00 PM", "04:30 PM"],
+      selectedSlot: "04:30 PM",
+      mode: "Live Video Consultation",
+    },
+    {
+      dayIndex: 2,
+      doctor: "Dr. Emily Vance",
+      specialty: "Pediatrics",
+      timeSlots: ["10:15 AM", "01:30 PM", "05:00 PM"],
+      selectedSlot: "10:15 AM",
+      mode: "In-Clinic Visit",
+    },
+    {
+      dayIndex: 4,
+      doctor: "Dr. Marcus Chen",
+      specialty: "Dermatology",
+      timeSlots: ["11:00 AM", "02:45 PM", "04:15 PM"],
+      selectedSlot: "02:45 PM",
+      mode: "Priority Telehealth Call",
+    },
+  ],
+  ar: [
+    {
+      dayIndex: 0,
+      doctor: "د. ألكسندر روس",
+      specialty: "أمراض القلب",
+      timeSlots: ["09:30 ص", "02:00 م", "04:30 م"],
+      selectedSlot: "04:30 م",
+      mode: "استشارة فيديو مباشرة",
+    },
+    {
+      dayIndex: 2,
+      doctor: "د. إيميلي فانس",
+      specialty: "طب الأطفال",
+      timeSlots: ["10:15 ص", "01:30 م", "05:00 م"],
+      selectedSlot: "10:15 ص",
+      mode: "زيارة العيادة",
+    },
+    {
+      dayIndex: 4,
+      doctor: "د. ماركوس تشن",
+      specialty: "الجلدية",
+      timeSlots: ["11:00 ص", "02:45 م", "04:15 م"],
+      selectedSlot: "02:45 م",
+      mode: "مكالمة رعاية صحية ذات أولوية",
+    },
+  ],
+};
 
-export default function DeliverablesShowcase() {
+const translations = {
+  en: {
+    tag: "Complete Digital System",
+    headline: "What We Will Build",
+    headlineHighlight: "For You.",
+    subtitle:
+      "Two integrated booking channels working side-by-side to convert online traffic into confirmed consultations.",
+    card1: {
+      badge: "Live Simulator",
+      system: "System 01",
+      title: "Direct Patient Intake",
+      desc: "Instant callback or WhatsApp confirmation.",
+      nameLabel: "Patient Full Name",
+      namePlaceholder: "e.g. Sarah Jenkins",
+      contactLabel: "Phone Number or Email",
+      contactPlaceholder: "+1 (555) 000-0000",
+      serviceLabel: "Requested Service",
+      servicePlaceholder: "Choose Treatment",
+      cta: "Book Free Consultation",
+    },
+    card2: {
+      badge: "Live Schedule",
+      system: "System 02",
+      title: "Live Doctor Calendar",
+      desc: "Patients pick their doctor and lock in a time 24/7.",
+      dateLabel: "Select Date",
+      slotsLabel: "Available Slots",
+      cta: "Confirm Live Appointment",
+    },
+  },
+  ar: {
+    tag: "نظام رقمي متكامل",
+    headline: "ما سنبنيه",
+    headlineHighlight: "من أجلك.",
+    subtitle:
+      "قناتا حجز متكاملتان تعملان معاً لتحويل الزوار عبر الإنترنت إلى استشارات مؤكدة.",
+    card1: {
+      badge: "محاكي مباشر",
+      system: "النظام 01",
+      title: "استقبال المرضى المباشر",
+      desc: "معاودة اتصال فورية أو تأكيد عبر واتساب.",
+      nameLabel: "اسم المريض بالكامل",
+      namePlaceholder: "مثال: سارة أحمد",
+      contactLabel: "رقم الهاتف أو البريد الإلكتروني",
+      contactPlaceholder: "+966 50 000 0000",
+      serviceLabel: "الخدمة المطلوبة",
+      servicePlaceholder: "اختر العلاج",
+      cta: "احجز استشارة مجانية",
+    },
+    card2: {
+      badge: "جدول مباشر",
+      system: "النظام 02",
+      title: "جدول الأطباء المباشر",
+      desc: "يختار المرضى طبيبهم ويحددون الموعد على مدار الساعة.",
+      dateLabel: "اختر التاريخ",
+      slotsLabel: "المواعيد المتاحة",
+      cta: "تأكيد الموعد المباشر",
+    },
+  },
+};
+
+export default function DeliverablesShowcase({
+  language = "en",
+}: DeliverablesShowcaseProps) {
   const [patientIndex, setPatientIndex] = useState(0);
   const [displayedValues, setDisplayedValues] = useState({
     name: "",
@@ -71,11 +197,19 @@ export default function DeliverablesShowcase() {
 
   const [scheduleIndex, setScheduleIndex] = useState(0);
 
+  const isArabic = language === "ar";
+  const t = translations[language];
+
+  const patientPresets = patientPresetsByLang[language];
+  const weekDays = weekDaysByLang[language];
+  const schedulePresets = schedulePresetsByLang[language];
+
   // Typing Effect Engine
   useEffect(() => {
     let active = true;
     let timerId: NodeJS.Timeout;
-    const current = patientPresets[patientIndex];
+    const currentList = patientPresetsByLang[language];
+    const current = currentList[patientIndex % currentList.length];
 
     let nameLen = 0;
     let contactLen = 0;
@@ -109,7 +243,7 @@ export default function DeliverablesShowcase() {
         timerId = setTimeout(() => {
           if (!active) return;
           setDisplayedValues({ name: "", contact: "", service: "" });
-          setPatientIndex((prev) => (prev + 1) % patientPresets.length);
+          setPatientIndex((prev) => (prev + 1) % currentList.length);
         }, 3000);
       }
     };
@@ -120,53 +254,51 @@ export default function DeliverablesShowcase() {
       active = false;
       clearTimeout(timerId);
     };
-  }, [patientIndex]);
+  }, [patientIndex, language]);
 
   // Calendar Switching Engine
   useEffect(() => {
     const interval = setInterval(() => {
-      setScheduleIndex((prev) => (prev + 1) % schedulePresets.length);
+      setScheduleIndex((prev) => (prev + 1) % 3);
     }, 3200);
 
     return () => clearInterval(interval);
   }, []);
 
-  const activePatient = patientPresets[patientIndex];
-  const activeSchedule = schedulePresets[scheduleIndex];
+  const activePatient = patientPresets[patientIndex % patientPresets.length];
+  const activeSchedule = schedulePresets[scheduleIndex % schedulePresets.length];
 
   return (
     <section
       id="deliverables"
+      dir={isArabic ? "rtl" : "ltr"}
       className="relative flex min-h-screen w-full flex-col justify-center overflow-hidden bg-white px-4 py-16 sm:px-8 lg:px-12"
     >
       {/* Background Subtle Glow */}
       <div className="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center">
-        <div className="h-96 w-[700px] rounded-full bg-[#1262af]/5 blur-3xl transform-gpu" />
+        <div className="h-96 w-175 rounded-full bg-[#1262af]/5 blur-3xl transform-gpu" />
       </div>
 
       <div className="mx-auto my-auto flex w-full max-w-6xl flex-col justify-center">
-        
         {/* Section Header */}
         <div className="mx-auto mb-10 max-w-3xl text-center sm:mb-14">
           <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#1262af] sm:text-xs">
-            Complete Digital System
+            {t.tag}
           </span>
           <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
-            What We Will Build <span className="text-[#1262af]">For You.</span>
+            {t.headline} <span className="text-[#1262af]">{t.headlineHighlight}</span>
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-xs leading-relaxed text-slate-600 sm:text-sm md:text-base">
-            Two integrated booking channels working side-by-side to convert online traffic into confirmed consultations.
+            {t.subtitle}
           </p>
         </div>
 
         {/* 2-Column Side-by-Side App Mockups in Matching Solid #1262af Blue */}
         <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-2 lg:gap-8">
-
           {/* =========================================
               CARD 01: Direct Patient Booking Funnel
              ========================================= */}
           <div className="relative flex flex-col justify-between overflow-hidden rounded-[2rem] bg-[#1262af] p-6 text-white shadow-xl shadow-[#1262af]/25 sm:p-8">
-            
             {/* Ambient Corner Graphic */}
             <div className="pointer-events-none absolute -bottom-16 -right-16 h-56 w-56 rounded-full bg-white/10 blur-2xl" />
 
@@ -179,11 +311,13 @@ export default function DeliverablesShowcase() {
                     <span className="h-2.5 w-2.5 rounded-full bg-white/40" />
                     <span className="h-2.5 w-2.5 rounded-full bg-white/40" />
                   </div>
-                  <span className="ml-2 font-mono text-[11px] text-blue-100">booking.yourclinic.com</span>
+                  <span className="mx-2 font-mono text-[11px] text-blue-100">
+                    booking.yourclinic.com
+                  </span>
                 </div>
 
                 <span className="flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-bold text-white backdrop-blur-md">
-                  <Sparkles className="h-3 w-3" /> Live Simulator
+                  <Sparkles className="h-3 w-3" /> {t.card1.badge}
                 </span>
               </div>
 
@@ -191,13 +325,13 @@ export default function DeliverablesShowcase() {
               <div className="mt-6 flex items-center justify-between gap-4">
                 <div>
                   <span className="text-[10px] font-bold uppercase tracking-wider text-blue-200">
-                    System 01
+                    {t.card1.system}
                   </span>
                   <h3 className="mt-1 text-xl font-bold tracking-tight text-white sm:text-2xl">
-                    Direct Patient Intake
+                    {t.card1.title}
                   </h3>
                   <p className="mt-1 text-xs text-blue-100">
-                    Instant callback or WhatsApp confirmation.
+                    {t.card1.desc}
                   </p>
                 </div>
 
@@ -219,17 +353,17 @@ export default function DeliverablesShowcase() {
                 {/* Input 1: Patient Name */}
                 <div>
                   <label className="text-[10px] font-semibold uppercase tracking-wider text-blue-200">
-                    Patient Full Name
+                    {t.card1.nameLabel}
                   </label>
                   <div className="relative mt-1 flex h-11 w-full items-center rounded-xl border border-white/25 bg-white/10 px-4 text-xs text-white backdrop-blur-md">
                     <span className="font-medium text-white">
                       {displayedValues.name}
                     </span>
                     {displayedValues.name.length < activePatient.name.length && (
-                      <span className="ml-1 inline-block h-4 w-0.5 animate-pulse bg-white" />
+                      <span className="mx-1 inline-block h-4 w-0.5 animate-pulse bg-white" />
                     )}
                     {displayedValues.name === "" && (
-                      <span className="text-blue-200/70">e.g. Sarah Jenkins</span>
+                      <span className="text-blue-200/70">{t.card1.namePlaceholder}</span>
                     )}
                   </div>
                 </div>
@@ -237,7 +371,7 @@ export default function DeliverablesShowcase() {
                 {/* Input 2: Contact Number */}
                 <div>
                   <label className="text-[10px] font-semibold uppercase tracking-wider text-blue-200">
-                    Phone Number or Email
+                    {t.card1.contactLabel}
                   </label>
                   <div className="relative mt-1 flex h-11 w-full items-center rounded-xl border border-white/25 bg-white/10 px-4 text-xs text-white backdrop-blur-md">
                     <span className="font-mono text-xs text-white">
@@ -245,10 +379,10 @@ export default function DeliverablesShowcase() {
                     </span>
                     {displayedValues.name.length === activePatient.name.length &&
                       displayedValues.contact.length < activePatient.contact.length && (
-                        <span className="ml-1 inline-block h-4 w-0.5 animate-pulse bg-white" />
+                        <span className="mx-1 inline-block h-4 w-0.5 animate-pulse bg-white" />
                       )}
                     {displayedValues.contact === "" && (
-                      <span className="font-sans text-blue-200/70">+1 (555) 000-0000</span>
+                      <span className="font-sans text-blue-200/70">{t.card1.contactPlaceholder}</span>
                     )}
                   </div>
                 </div>
@@ -256,7 +390,7 @@ export default function DeliverablesShowcase() {
                 {/* Input 3: Treatment Service */}
                 <div>
                   <label className="text-[10px] font-semibold uppercase tracking-wider text-blue-200">
-                    Requested Service
+                    {t.card1.serviceLabel}
                   </label>
                   <div className="relative mt-1 flex h-11 w-full items-center rounded-xl border border-white/25 bg-white/10 px-4 text-xs text-white backdrop-blur-md">
                     <span className="font-medium text-white">
@@ -264,10 +398,10 @@ export default function DeliverablesShowcase() {
                     </span>
                     {displayedValues.contact.length === activePatient.contact.length &&
                       displayedValues.service.length < activePatient.service.length && (
-                        <span className="ml-1 inline-block h-4 w-0.5 animate-pulse bg-white" />
+                        <span className="mx-1 inline-block h-4 w-0.5 animate-pulse bg-white" />
                       )}
                     {displayedValues.service === "" && (
-                      <span className="text-blue-200/70">Choose Treatment</span>
+                      <span className="text-blue-200/70">{t.card1.servicePlaceholder}</span>
                     )}
                   </div>
                 </div>
@@ -280,8 +414,12 @@ export default function DeliverablesShowcase() {
                 href="#contact"
                 className="group flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-white px-5 text-xs font-bold text-[#1262af] shadow-lg shadow-black/10 transition-all hover:bg-blue-50 active:scale-98"
               >
-                <span>Book Free Consultation</span>
-                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                <span>{t.card1.cta}</span>
+                <ArrowRight
+                  className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                    isArabic ? "rotate-180 group-hover:-translate-x-1" : "group-hover:translate-x-1"
+                  }`}
+                />
               </a>
             </div>
           </div>
@@ -290,7 +428,6 @@ export default function DeliverablesShowcase() {
               CARD 02: Real-Time Calendar Scheduling
              ========================================= */}
           <div className="relative flex flex-col justify-between overflow-hidden rounded-[2rem] bg-[#1262af] p-6 text-white shadow-xl shadow-[#1262af]/25 sm:p-8">
-            
             {/* Ambient Corner Graphic */}
             <div className="pointer-events-none absolute -bottom-16 -right-16 h-56 w-56 rounded-full bg-white/10 blur-2xl" />
 
@@ -303,11 +440,14 @@ export default function DeliverablesShowcase() {
                     <span className="h-2.5 w-2.5 rounded-full bg-white/40" />
                     <span className="h-2.5 w-2.5 rounded-full bg-white/40" />
                   </div>
-                  <span className="ml-2 font-mono text-[11px] text-blue-100">schedule.yourclinic.com</span>
+                  <span className="mx-2 font-mono text-[11px] text-blue-100">
+                    schedule.yourclinic.com
+                  </span>
                 </div>
 
                 <span className="flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-bold text-white backdrop-blur-md">
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-300" /> Live Schedule
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-300" />{" "}
+                  {t.card2.badge}
                 </span>
               </div>
 
@@ -315,13 +455,13 @@ export default function DeliverablesShowcase() {
               <div className="mt-6 flex items-center justify-between gap-4">
                 <div>
                   <span className="text-[10px] font-bold uppercase tracking-wider text-blue-200">
-                    System 02
+                    {t.card2.system}
                   </span>
                   <h3 className="mt-1 text-xl font-bold tracking-tight text-white sm:text-2xl">
-                    Live Doctor Calendar
+                    {t.card2.title}
                   </h3>
                   <p className="mt-1 text-xs text-blue-100">
-                    Patients pick their doctor and lock in a time 24/7.
+                    {t.card2.desc}
                   </p>
                 </div>
 
@@ -353,7 +493,10 @@ export default function DeliverablesShowcase() {
                         {activeSchedule.doctor}
                       </h4>
                       <p className="mt-0.5 text-xs text-blue-100">
-                        {activeSchedule.specialty} • <span className="font-semibold text-white">{activeSchedule.mode}</span>
+                        {activeSchedule.specialty} •{" "}
+                        <span className="font-semibold text-white">
+                          {activeSchedule.mode}
+                        </span>
                       </p>
                     </motion.div>
                   </AnimatePresence>
@@ -363,7 +506,7 @@ export default function DeliverablesShowcase() {
               {/* Calendar Days Ribbon */}
               <div className="mt-3.5">
                 <span className="text-[10px] font-semibold uppercase tracking-wider text-blue-200">
-                  Select Date
+                  {t.card2.dateLabel}
                 </span>
                 <div className="mt-1.5 grid grid-cols-6 gap-2">
                   {weekDays.map((item, idx) => {
@@ -395,7 +538,7 @@ export default function DeliverablesShowcase() {
               {/* Available Time Slots */}
               <div className="mt-3.5">
                 <span className="text-[10px] font-semibold uppercase tracking-wider text-blue-200">
-                  Available Slots
+                  {t.card2.slotsLabel}
                 </span>
                 <div className="mt-1.5 grid grid-cols-3 gap-2">
                   {activeSchedule.timeSlots.map((slot) => {
@@ -423,14 +566,16 @@ export default function DeliverablesShowcase() {
                 href="#contact"
                 className="group flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-white px-5 text-xs font-bold text-[#1262af] shadow-lg shadow-black/10 transition-all hover:bg-blue-50 active:scale-98"
               >
-                <span>Confirm Live Appointment</span>
-                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                <span>{t.card2.cta}</span>
+                <ArrowRight
+                  className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                    isArabic ? "rotate-180 group-hover:-translate-x-1" : "group-hover:translate-x-1"
+                  }`}
+                />
               </a>
             </div>
           </div>
-
         </div>
-
       </div>
     </section>
   );

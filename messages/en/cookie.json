@@ -1,0 +1,100 @@
+{
+  "title": "Cookie Policy",
+  "metaDescription": "Official Cookie Policy documentation for Future Mind Agency.",
+  "lastUpdated": "From Future Mind Agency • Last Updated: August 2026",
+  "lead": {
+    "prefix": "This Cookie Policy explains how",
+    "agency": "Future Mind Agency",
+    "suffix": "(\"Future Mind,\" \"we,\" \"us,\" or \"our\") uses cookies and similar technologies on our website."
+  },
+  "tocTitle": "Contents",
+  "sections": [
+    {
+      "id": "what-are-cookies",
+      "title": "What Are Cookies?",
+      "paragraphs": [
+        "Cookies are small text files stored on your device when you visit a website.",
+        "They help websites remember information, understand how visitors use the website, and improve the overall experience."
+      ]
+    },
+    {
+      "id": "how-we-use-cookies",
+      "title": "How We Use Cookies",
+      "intro": "Future Mind Agency may use cookies to:",
+      "items": [
+        "Keep our website working properly",
+        "Remember basic preferences",
+        "Understand how visitors use our website",
+        "Improve website performance",
+        "Measure marketing and advertising performance",
+        "Understand which pages are most useful to visitors"
+      ]
+    },
+    {
+      "id": "types-of-cookies",
+      "title": "Types of Cookies We May Use",
+      "subsections": [
+        {
+          "heading": "Essential Cookies",
+          "text": "These cookies are necessary for certain website functions and cannot always be disabled. They may help with security, navigation, and basic website functionality."
+        },
+        {
+          "heading": "Analytics Cookies",
+          "text": "These cookies help us understand how visitors use our website, such as which pages they visit and how long they stay. We may use services such as Google Analytics for this purpose."
+        },
+        {
+          "heading": "Marketing Cookies",
+          "text": "If we use advertising or marketing tools such as Google Ads or Meta Pixel, these technologies may use cookies to measure campaigns and help us reach relevant audiences. These tools may collect information about your interactions with our website."
+        }
+      ]
+    },
+    {
+      "id": "third-party-services",
+      "title": "Third-Party Services",
+      "intro": "Our website may use third-party services that place or access cookies on your device. These services may include:",
+      "items": [
+        "Google Analytics",
+        "Google Ads",
+        "Meta",
+        "Vercel",
+        "Other analytics, advertising, hosting, or website services"
+      ],
+      "outro": "Each third-party service may have its own privacy and cookie policies."
+    },
+    {
+      "id": "managing-cookies",
+      "title": "Managing Cookies",
+      "intro": "You can control or delete cookies through your browser settings. Most browsers allow you to:",
+      "items": [
+        "Block cookies",
+        "Delete existing cookies",
+        "Receive a warning before cookies are stored",
+        "Allow cookies only from certain websites"
+      ],
+      "outro": "Disabling some cookies may affect certain website features."
+    },
+    {
+      "id": "changes-to-this-policy",
+      "title": "Changes to This Policy",
+      "paragraphs": [
+        "We may update this Cookie Policy when our website, services, or technology changes. Any updates will be published on this page with a new \"Last Updated\" date."
+      ]
+    },
+    {
+      "id": "contact-us",
+      "title": "Contact Us",
+      "intro": "If you have questions about this Cookie Policy, contact us:",
+      "isContact": true
+    }
+  ],
+  "contact": {
+    "agencyName": "Future Mind Agency",
+    "emailLabel": "Email:",
+    "email": "futuremindagency@gmail.com",
+    "phoneLabel": "Phone/WhatsApp:",
+    "phone": "+211 926 692 952",
+    "websiteLabel": "Website:",
+    "website": "futuremindagency.com",
+    "websiteUrl": "https://futuremindagency.com"
+  }
+}

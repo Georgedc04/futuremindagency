@@ -1,6 +1,32 @@
+"use client";
+
+import { useLanguage } from "@/components/LanguageProvider";
+
+const translations = {
+  en: {
+    brand: "FUTURE MIND",
+    loading: "LOADING",
+  },
+  ar: {
+    brand: "فيوتشر مايند",
+    loading: "جاري التحميل...",
+  },
+};
+
 export default function Loading() {
+  // Gracefully fallback to 'en' if accessed outside LanguageContext
+  const languageContext = useLanguage?.();
+  const language = languageContext?.language || "en";
+  const isArabic = language === "ar";
+  const t = translations[language] || translations.en;
+
   return (
-    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-white">
+    <div
+      dir={isArabic ? "rtl" : "ltr"}
+      role="status"
+      aria-live="polite"
+      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-white"
+    >
       {/* Ambient Brand Aura */}
       <div className="pointer-events-none absolute h-72 w-72 rounded-full bg-[#1262af]/10 blur-3xl transform-gpu" />
 
@@ -14,10 +40,14 @@ export default function Loading() {
         {/* Minimal Clinical Label */}
         <div className="flex flex-col items-center leading-none">
           <span className="text-xs font-extrabold tracking-tight text-slate-900">
-            FUTURE MIND
+            {t.brand}
           </span>
-          <span className="mt-1 text-[8.5px] font-bold uppercase tracking-[0.25em] text-[#1262af]">
-            LOADING
+          <span
+            className={`mt-1 text-[8.5px] font-bold text-[#1262af] ${
+              isArabic ? "tracking-normal" : "uppercase tracking-[0.25em]"
+            }`}
+          >
+            {t.loading}
           </span>
         </div>
       </div>

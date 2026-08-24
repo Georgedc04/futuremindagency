@@ -1,0 +1,180 @@
+{
+  "title": "Refund Policy",
+  "metaDescription": "Official Refund Policy documentation for Future Mind Agency.",
+  "lastUpdated": "From Future Mind Agency • Last Updated: August 2026",
+  "lead": {
+    "prefix": "At",
+    "agency": "Future Mind Agency",
+    "suffix": ", we aim to provide high-quality digital services and clear project agreements. Because our services involve time, development work, strategy, and customized digital assets, refunds are handled according to the stage and circumstances of each project."
+  },
+  "tocTitle": "Contents",
+  "sections": [
+    {
+      "id": "project-deposits",
+      "title": "Project Deposits",
+      "paragraphs": [
+        "Any deposit or upfront payment made to begin a project is generally non-refundable once work has started.",
+        "This covers time spent on planning, design, development, strategy, communication, and other project preparation."
+      ]
+    },
+    {
+      "id": "before-work-begins",
+      "title": "Before Work Begins",
+      "intro": "If a client requests cancellation before any substantial work has started, Future Mind Agency may provide a refund of the amount paid, after deducting any non-refundable third-party costs already incurred. Examples may include:",
+      "items": [
+        "Domain registration",
+        "Hosting",
+        "Software or service subscriptions",
+        "Third-party licenses",
+        "Payment processing fees"
+      ]
+    },
+    {
+      "id": "after-work-has-started",
+      "title": "After Work Has Started",
+      "intro": "Once work has started, payments for completed work are generally non-refundable. This includes work such as:",
+      "items": [
+        "Website design",
+        "Website development",
+        "Content preparation",
+        "Marketing setup",
+        "Lead-generation setup",
+        "SEO configuration",
+        "Social media setup",
+        "Strategy and planning"
+      ]
+    },
+    {
+      "id": "client-cancellation",
+      "title": "Client Cancellation",
+      "paragraphs": [
+        "If the client decides to cancel a project after work has started, the client is responsible for payment for work already completed.",
+        "Any remaining refund will be determined based on the amount of work completed and non-refundable costs already incurred."
+      ]
+    },
+    {
+      "id": "delays-caused-by-client",
+      "title": "Delays Caused by the Client",
+      "intro": "Refunds will generally not be provided because of delays caused by the client. This includes delays caused by:",
+      "items": [
+        "Missing content",
+        "Late approvals",
+        "Delayed communication",
+        "Late payments",
+        "Failure to provide required information or access"
+      ]
+    },
+    {
+      "id": "change-of-mind",
+      "title": "Change of Mind",
+      "paragraphs": [
+        "Refunds are not guaranteed if a client simply changes their mind about the project, design, strategy, business direction, or requested features after work has begun.",
+        "We will make reasonable efforts to accommodate changes where possible. Additional work outside the original agreement may incur additional charges."
+      ]
+    },
+    {
+      "id": "website-projects",
+      "title": "Website Projects",
+      "paragraphs": [
+        "For website projects, clients should review and approve designs and content during the development process.",
+        "Once the website has been approved and delivered, the project is considered completed and is generally not eligible for a refund."
+      ]
+    },
+    {
+      "id": "marketing-and-advertising-services",
+      "title": "Marketing and Advertising Services",
+      "paragraphs": [
+        "Marketing, advertising, SEO, social media, and lead-generation services are generally non-refundable once the service has been started.",
+        "Advertising budgets paid to platforms such as Google or Meta are also subject to the policies of those platforms and are not controlled by Future Mind Agency."
+      ]
+    },
+    {
+      "id": "third-party-costs",
+      "title": "Third-Party Costs",
+      "intro": "Payments made to third-party providers are generally non-refundable. These may include:",
+      "items": [
+        "Domain names",
+        "Hosting",
+        "Advertising platforms",
+        "Software subscriptions",
+        "Premium plugins",
+        "Third-party licenses",
+        "Other external services"
+      ]
+    },
+    {
+      "id": "failed-or-incomplete-delivery",
+      "title": "Failed or Incomplete Delivery",
+      "paragraphs": [
+        "If Future Mind Agency is unable to deliver a significant portion of the agreed service due to circumstances within our control, we will work with the client to resolve the issue.",
+        "Depending on the circumstances, this may include completing the remaining work, providing an alternative solution, or offering a partial refund for the undelivered portion."
+      ]
+    },
+    {
+      "id": "refund-requests",
+      "title": "Refund Requests",
+      "intro": "To request a refund, contact us with:",
+      "items": [
+        "Your name",
+        "Business name",
+        "Project details",
+        "Payment information",
+        "Reason for the refund request"
+      ],
+      "outro": "Refund requests will be reviewed individually based on the project agreement, work completed, and applicable third-party costs."
+    },
+    {
+      "id": "refund-processing",
+      "title": "Refund Processing",
+      "paragraphs": [
+        "If a refund is approved, it will normally be returned using the original payment method where possible. Processing times may depend on the payment provider or financial institution."
+      ]
+    },
+    {
+      "id": "no-guaranteed-business-results",
+      "title": "No Guaranteed Business Results",
+      "intro": "Future Mind Agency provides digital growth, marketing, website, and lead-generation services. We do not guarantee a specific number of:",
+      "items": [
+        "Patients",
+        "Leads",
+        "Calls",
+        "Bookings",
+        "Sales",
+        "Website visitors",
+        "Advertising results"
+      ],
+      "outro": "Failure to achieve a specific business result does not automatically qualify for a refund."
+    },
+    {
+      "id": "disputes",
+      "title": "Disputes",
+      "paragraphs": [
+        "We encourage clients to contact us first so we can understand the issue and find a reasonable solution before initiating a payment dispute or chargeback.",
+        "Unauthorized or fraudulent chargebacks may be disputed using the project agreement, payment records, and evidence of services provided."
+      ]
+    },
+    {
+      "id": "policy-changes",
+      "title": "Policy Changes",
+      "paragraphs": [
+        "Future Mind Agency may update this Refund Policy when necessary. The latest version will always be published on this page."
+      ]
+    },
+    {
+      "id": "contact-us",
+      "title": "Contact Us",
+      "intro": "If you have questions about this Refund Policy, contact us:",
+      "isContact": true
+    }
+  ],
+  "contact": {
+    "agencyName": "Future Mind Agency",
+    "emailLabel": "Email:",
+    "email": "futuremindagency@gmail.com",
+    "phoneLabel": "Phone/WhatsApp:",
+    "phone": "+211 926 692 952",
+    "websiteLabel": "Website:",
+    "website": "futuremindagency.com",
+    "websiteUrl": "https://futuremindagency.com"
+  }
+}

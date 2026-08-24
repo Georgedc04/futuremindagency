@@ -1,0 +1,190 @@
+{
+  "title": "Terms of Service",
+  "metaDescription": "Official Terms of Service documentation for Future Mind Agency.",
+  "lastUpdated": "From Future Mind Agency • Last Updated: August 2026",
+  "lead": {
+    "prefix": "Welcome to",
+    "agency": "Future Mind Agency",
+    "suffix": ". These Terms of Service (\"Terms\") govern your use of our website and services. By using our website or engaging our services, you agree to these Terms."
+  },
+  "tocTitle": "Contents",
+  "sections": [
+    {
+      "id": "our-services",
+      "title": "Our Services",
+      "intro": "Future Mind Agency provides digital services for medical businesses, including:",
+      "items": [
+        "Website design and development",
+        "Lead generation",
+        "Digital marketing",
+        "Social media marketing",
+        "Search engine optimization",
+        "Digital growth strategy",
+        "Online booking and contact solutions"
+      ],
+      "outro": "The specific services provided to each client will be agreed upon before work begins."
+    },
+    {
+      "id": "client-information",
+      "title": "Client Information",
+      "intro": "Clients agree to provide accurate and complete information needed to deliver the requested services. This may include:",
+      "items": [
+        "Business information",
+        "Logo and branding",
+        "Images and videos",
+        "Service information",
+        "Contact details",
+        "Website content",
+        "Other materials required for the project"
+      ],
+      "outro": "Clients are responsible for ensuring that the information and materials they provide are accurate and legally permitted for use."
+    },
+    {
+      "id": "projects-and-pricing",
+      "title": "Projects and Pricing",
+      "paragraphs": [
+        "Project prices, services, deliverables, payment schedules, and timelines will be agreed upon before the project begins. Any work requested outside the agreed project scope may require an additional fee."
+      ]
+    },
+    {
+      "id": "payments",
+      "title": "Payments",
+      "paragraphs": [
+        "Payments must be made according to the agreed payment terms. Future Mind Agency may pause or delay work if an agreed payment is not received on time. Work that has already been completed may remain payable even if a client decides to stop the project."
+      ]
+    },
+    {
+      "id": "project-timeline",
+      "title": "Project Timeline",
+      "paragraphs": [
+        "We will make reasonable efforts to complete projects within the agreed timeframe. Delays caused by missing information, delayed approvals, late payments, technical issues, or circumstances outside our control may affect the delivery date."
+      ]
+    },
+    {
+      "id": "client-approval",
+      "title": "Client Approval",
+      "paragraphs": [
+        "Clients are responsible for reviewing and approving project materials before publication. Once a client approves content, design, or functionality, changes requested afterward may be treated as additional work."
+      ]
+    },
+    {
+      "id": "website-services",
+      "title": "Website Services",
+      "paragraphs": [
+        "Future Mind Agency may provide website hosting, domain registration, maintenance, or related services when included in the project agreement. Domain names and third-party services remain subject to the rules and policies of the relevant providers."
+      ]
+    },
+    {
+      "id": "marketing-and-results",
+      "title": "Marketing and Results",
+      "intro": "We aim to improve a client's online presence and generate more business opportunities. However, we do not guarantee specific results such as:",
+      "items": [
+        "A specific number of patients",
+        "A specific number of leads",
+        "A specific number of bookings",
+        "A specific position on Google",
+        "A specific amount of revenue",
+        "A specific return on advertising spend"
+      ],
+      "outro": "Marketing results can be affected by competition, market conditions, advertising platforms, budgets, customer behavior, and other factors outside our control."
+    },
+    {
+      "id": "healthcare-information",
+      "title": "Healthcare Information",
+      "paragraphs": [
+        "Future Mind Agency provides digital and marketing services and is not a healthcare provider.",
+        "Clients should not submit patient medical records, diagnoses, medical histories, or other sensitive patient information through public website forms, email, or standard communication channels unless an appropriate secure system has been specifically provided.",
+        "Clients remain responsible for complying with applicable healthcare, privacy, advertising, and data-protection requirements relating to their business."
+      ]
+    },
+    {
+      "id": "third-party-services",
+      "title": "Third-Party Services",
+      "intro": "Projects may use third-party services such as:",
+      "items": [
+        "Hosting providers",
+        "Domain providers",
+        "Google services",
+        "Social media platforms",
+        "Advertising platforms",
+        "Analytics services",
+        "Payment providers",
+        "Communication platforms"
+      ],
+      "outro": "Third-party services are governed by their own terms and policies. Future Mind Agency is not responsible for changes, interruptions, limitations, or failures caused by third-party providers."
+    },
+    {
+      "id": "intellectual-property",
+      "title": "Intellectual Property",
+      "paragraphs": [
+        "Unless otherwise agreed, materials specifically created for a client become available to the client after full payment. Third-party materials, including software, plugins, fonts, stock images, APIs, templates, and other licensed resources, remain subject to their respective licenses and ownership rights.",
+        "Future Mind Agency retains ownership of its pre-existing tools, processes, systems, templates, and reusable components."
+      ]
+    },
+    {
+      "id": "client-content",
+      "title": "Client Content",
+      "paragraphs": [
+        "Clients retain responsibility for content, images, trademarks, logos, documents, and other materials they provide. Clients confirm that they have the necessary rights or permissions to allow Future Mind Agency to use those materials for the project."
+      ]
+    },
+    {
+      "id": "website-maintenance",
+      "title": "Website Maintenance",
+      "paragraphs": [
+        "Unless maintenance is included in the agreed service, ongoing updates, changes, security work, content updates, and technical support may be charged separately."
+      ]
+    },
+    {
+      "id": "cancellation",
+      "title": "Cancellation",
+      "paragraphs": [
+        "Either party may request to end a project. If a project is cancelled, the client may remain responsible for payment for work already completed, approved, or committed to by Future Mind Agency. Any refund will be handled according to the specific agreement between Future Mind Agency and the client."
+      ]
+    },
+    {
+      "id": "confidentiality",
+      "title": "Confidentiality",
+      "paragraphs": [
+        "We will make reasonable efforts to keep confidential business information provided by clients private and will not intentionally disclose it to unauthorized parties except where necessary to provide services, comply with legal requirements, or protect our rights."
+      ]
+    },
+    {
+      "id": "limitation-of-liability",
+      "title": "Limitation of Liability",
+      "paragraphs": [
+        "Future Mind Agency will make reasonable efforts to provide reliable and professional services. However, we are not responsible for indirect losses, lost profits, lost business opportunities, loss of data, or business interruption resulting from the use of our services or third-party platforms."
+      ]
+    },
+    {
+      "id": "service-availability",
+      "title": "Service Availability",
+      "paragraphs": [
+        "We do not guarantee that our website or services will always be available without interruption. Temporary interruptions may occur because of maintenance, hosting problems, technical failures, security issues, or circumstances outside our control."
+      ]
+    },
+    {
+      "id": "changes-to-these-terms",
+      "title": "Changes to These Terms",
+      "paragraphs": [
+        "Future Mind Agency may update these Terms from time to time. When changes are made, the updated version will be published on this page and the \"Last Updated\" date will be changed accordingly."
+      ]
+    },
+    {
+      "id": "contact-us",
+      "title": "Contact Us",
+      "intro": "If you have questions about these Terms of Service, you can contact us:",
+      "isContact": true
+    }
+  ],
+  "contact": {
+    "agencyName": "Future Mind Agency",
+    "emailLabel": "Email:",
+    "email": "futuremindagency@gmail.com",
+    "phoneLabel": "Phone/WhatsApp:",
+    "phone": "+211 926 692 952",
+    "websiteLabel": "Website:",
+    "website": "futuremindagency.com",
+    "websiteUrl": "https://futuremindagency.com"
+  }
+}

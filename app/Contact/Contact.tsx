@@ -2,6 +2,22 @@
 
 import { useState } from "react";
 import { Mail, Phone, Globe, ArrowRight, Send, CheckCircle2 } from "lucide-react";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
+
+import enContact from "@/messages/en/contact.json";
+import arContact from "@/messages/ar/contact.json";
+
+export type Language = "en" | "ar";
+
+interface ContactProps {
+  language?: Language;
+  onLanguageChange?: (lang: Language) => void;
+}
+
+const translations = {
+  en: enContact,
+  ar: arContact,
+};
 
 function WhatsAppIcon({ className = "h-4 w-4" }: { className?: string }) {
   return (
@@ -16,17 +32,25 @@ function WhatsAppIcon({ className = "h-4 w-4" }: { className?: string }) {
   );
 }
 
-const serviceOptions = [
-  "Medical Website",
-  "Lead Generation",
-  "Social Media Marketing",
-  "Digital Growth Strategy",
-  "Website + Marketing",
-  "Other",
-];
+export default function Contact({
+  language: controlledLanguage,
+  onLanguageChange,
+}: ContactProps) {
+  const [internalLanguage, setInternalLanguage] = useState<Language>("en");
+  const activeLanguage = controlledLanguage ?? internalLanguage;
 
-export default function Contact() {
-  const [selectedService, setSelectedService] = useState("Medical Website");
+  const handleLanguageChange = (lang: Language) => {
+    if (onLanguageChange) {
+      onLanguageChange(lang);
+    } else {
+      setInternalLanguage(lang);
+    }
+  };
+
+  const isArabic = activeLanguage === "ar";
+  const t = translations[activeLanguage];
+
+  const [selectedServiceIndex, setSelectedServiceIndex] = useState(0);
   const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -37,7 +61,8 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative overflow-hidden bg-white px-4 py-16 sm:px-8 sm:py-24 lg:px-12"
+      dir={isArabic ? "rtl" : "ltr"}
+      className="relative overflow-hidden bg-white px-4 py-16 transition-all duration-200 sm:px-8 sm:py-24 lg:px-12"
     >
       {/* Soft Ambient Radial Light */}
       <div className="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center">
@@ -45,40 +70,49 @@ export default function Contact() {
       </div>
 
       <div className="mx-auto max-w-6xl">
-        {/* Section Header */}
-        <div className="max-w-3xl">
-          <span className="text-xs font-bold uppercase tracking-[0.22em] text-[#1262af]">
-            Contact / Get Started
-          </span>
-          <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-5xl">
-            Let&apos;s Grow Your Medical{" "}
-            <span className="text-[#1262af]">Business Online.</span>
-          </h2>
-          <p className="mt-4 text-sm font-medium leading-relaxed text-slate-600 sm:text-base lg:text-lg">
-            Ready to attract more patients and build a stronger online presence? Tell us about your medical business and what you want to improve. Our team will get back to you and discuss the best approach.
-          </p>
+        {/* Header with Language Toggle */}
+        <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+          <div className="max-w-3xl">
+            <span className="text-xs font-bold uppercase tracking-[0.22em] text-[#1262af]">
+              {t.tag}
+            </span>
+            <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-5xl">
+              {t.headline}{" "}
+              <span className="text-[#1262af]">{t.headlineHighlight}</span>
+            </h2>
+            <p className="mt-4 text-sm font-medium leading-relaxed text-slate-600 sm:text-base lg:text-lg">
+              {t.subtitle}
+            </p>
+          </div>
+
+          {/* Interactive 3D Toggle */}
+          <div className="shrink-0 self-start sm:self-center">
+            <LanguageSwitcher
+              language={activeLanguage}
+              onChange={handleLanguageChange}
+            />
+          </div>
         </div>
 
         {/* Main 2-Column Content */}
         <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
-          
           {/* Left: Interactive Form (7 Cols) */}
           <div className="lg:col-span-7">
             <div className="mb-6">
               <h3 className="text-xl font-bold text-slate-950 sm:text-2xl">
-                Start Your Project
+                {t.form.title}
               </h3>
               <p className="mt-1 text-xs text-slate-500 sm:text-sm">
-                Fill out the form and tell us what you need.
+                {t.form.subtitle}
               </p>
             </div>
 
             {submitted ? (
               <div className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-8 text-center text-emerald-950">
                 <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-600" />
-                <h4 className="mt-4 text-lg font-bold">Request Received</h4>
+                <h4 className="mt-4 text-lg font-bold">{t.form.successTitle}</h4>
                 <p className="mt-2 text-sm text-emerald-700">
-                  Thank you! We will review your request and contact you shortly to discuss the next steps.
+                  {t.form.successMessage}
                 </p>
               </div>
             ) : (
@@ -90,13 +124,13 @@ export default function Contact() {
                       htmlFor="name"
                       className="block text-xs font-bold uppercase tracking-wider text-slate-700"
                     >
-                      Your Name
+                      {t.form.nameLabel}
                     </label>
                     <input
                       type="text"
                       id="name"
                       required
-                      placeholder="Enter your full name"
+                      placeholder={t.form.namePlaceholder}
                       className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-900 transition-all placeholder:text-slate-400 focus:border-[#1262af] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1262af]/15"
                     />
                   </div>
@@ -106,13 +140,13 @@ export default function Contact() {
                       htmlFor="business"
                       className="block text-xs font-bold uppercase tracking-wider text-slate-700"
                     >
-                      Business Name
+                      {t.form.businessLabel}
                     </label>
                     <input
                       type="text"
                       id="business"
                       required
-                      placeholder="Clinic, Hospital, Practice name"
+                      placeholder={t.form.businessPlaceholder}
                       className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-900 transition-all placeholder:text-slate-400 focus:border-[#1262af] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1262af]/15"
                     />
                   </div>
@@ -125,13 +159,13 @@ export default function Contact() {
                       htmlFor="email"
                       className="block text-xs font-bold uppercase tracking-wider text-slate-700"
                     >
-                      Email Address
+                      {t.form.emailLabel}
                     </label>
                     <input
                       type="email"
                       id="email"
                       required
-                      placeholder="Enter your email address"
+                      placeholder={t.form.emailPlaceholder}
                       className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-900 transition-all placeholder:text-slate-400 focus:border-[#1262af] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1262af]/15"
                     />
                   </div>
@@ -141,13 +175,13 @@ export default function Contact() {
                       htmlFor="phone"
                       className="block text-xs font-bold uppercase tracking-wider text-slate-700"
                     >
-                      Phone / WhatsApp
+                      {t.form.phoneLabel}
                     </label>
                     <input
                       type="tel"
                       id="phone"
                       required
-                      placeholder="Enter your phone or WhatsApp number"
+                      placeholder={t.form.phonePlaceholder}
                       className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-900 transition-all placeholder:text-slate-400 focus:border-[#1262af] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1262af]/15"
                     />
                   </div>
@@ -156,19 +190,19 @@ export default function Contact() {
                 {/* Service Selection */}
                 <div>
                   <label className="block text-xs font-bold uppercase tracking-wider text-slate-700">
-                    What Do You Need?
+                    {t.form.serviceSectionLabel}
                   </label>
                   <p className="mt-1 text-xs text-slate-500">
-                    Choose what you are interested in:
+                    {t.form.serviceSectionSubtitle}
                   </p>
                   <div className="mt-3 flex flex-wrap gap-2">
-                    {serviceOptions.map((service) => {
-                      const active = selectedService === service;
+                    {t.form.serviceOptions.map((service, idx) => {
+                      const active = selectedServiceIndex === idx;
                       return (
                         <button
                           key={service}
                           type="button"
-                          onClick={() => setSelectedService(service)}
+                          onClick={() => setSelectedServiceIndex(idx)}
                           className={`cursor-pointer rounded-xl px-3.5 py-2 text-xs font-semibold transition-all duration-200 ${
                             active
                               ? "bg-[#1262af] text-white shadow-md shadow-[#1262af]/25"
@@ -188,13 +222,13 @@ export default function Contact() {
                     htmlFor="message"
                     className="block text-xs font-bold uppercase tracking-wider text-slate-700"
                   >
-                    Tell Us About Your Business
+                    {t.form.messageLabel}
                   </label>
                   <textarea
                     id="message"
                     rows={4}
                     required
-                    placeholder="Tell us what you currently have, what you want to improve, and how we can help."
+                    placeholder={t.form.messagePlaceholder}
                     className="mt-2 w-full resize-none rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-900 transition-all placeholder:text-slate-400 focus:border-[#1262af] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1262af]/15"
                   />
                 </div>
@@ -205,11 +239,17 @@ export default function Contact() {
                     type="submit"
                     className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#1262af] px-8 text-sm font-bold text-white shadow-lg shadow-[#1262af]/25 transition-all duration-200 hover:bg-blue-600 active:scale-98 sm:w-auto"
                   >
-                    <span>Send My Request</span>
-                    <Send className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+                    <span>{t.form.submitBtn}</span>
+                    <Send
+                      className={`h-4 w-4 transition-transform duration-200 ${
+                        isArabic
+                          ? "-scale-x-100 group-hover:-translate-x-1"
+                          : "group-hover:translate-x-1"
+                      }`}
+                    />
                   </button>
                   <p className="mt-2.5 text-xs text-slate-500">
-                    We will review your request and contact you to discuss the next steps.
+                    {t.form.submitNote}
                   </p>
                 </div>
               </form>
@@ -217,49 +257,60 @@ export default function Contact() {
           </div>
 
           {/* Right: Direct Information & Fast WhatsApp Channel (5 Cols) */}
-          <div className="flex flex-col justify-between space-y-10 border-t border-slate-200 pt-10 lg:col-span-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-12">
-            
+          <div
+            className={`flex flex-col justify-between space-y-10 border-t border-slate-200 pt-10 lg:col-span-5 lg:border-t-0 lg:pt-0 ${
+              isArabic ? "lg:border-r lg:pr-12" : "lg:border-l lg:pl-12"
+            }`}
+          >
             {/* Direct WhatsApp Box */}
             <div>
               <h3 className="text-xl font-bold text-slate-950">
-                Prefer WhatsApp?
+                {t.whatsappBox.title}
               </h3>
               <p className="mt-1 text-xs text-slate-600 sm:text-sm">
-                Chat with our team directly on WhatsApp.
+                {t.whatsappBox.subtitle}
               </p>
 
               <a
-                href="https://wa.me/211920000000"
+                href="https://wa.me/211926692952"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Chat With Us on WhatsApp"
+                aria-label={t.whatsappBox.ariaLabel}
                 className="group mt-4 inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-xl bg-emerald-600 px-6 text-sm font-bold text-white shadow-lg shadow-emerald-600/20 transition-all duration-200 hover:bg-emerald-500 active:scale-98"
               >
                 <WhatsAppIcon className="h-4 w-4 transition-transform duration-200 group-hover:scale-110" />
-                <span>Chat With Us on WhatsApp</span>
-                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+                <span>{t.whatsappBox.button}</span>
+                <ArrowRight
+                  className={`h-4 w-4 transition-transform duration-200 ${
+                    isArabic
+                      ? "rotate-180 group-hover:-translate-x-1"
+                      : "group-hover:translate-x-1"
+                  }`}
+                />
               </a>
             </div>
 
             {/* Direct Contact Information */}
             <div>
               <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                Contact Information
+                {t.contactInfo.title}
               </h4>
 
               <div className="mt-4 space-y-3">
                 <a
-                  href="mailto:futuremindagency@gmail.com"
+                  href={`mailto:${t.contactInfo.email}`}
                   className="group flex items-center gap-3 text-sm font-medium text-slate-700 transition-colors hover:text-[#1262af]"
                 >
                   <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-[#1262af] transition-colors group-hover:bg-[#1262af] group-hover:text-white">
                     <Mail className="h-4 w-4" />
                   </div>
-                  <span className="truncate">futuremindagency@gmail.com</span>
+                  <span className="truncate" dir="ltr">
+                    {t.contactInfo.email}
+                  </span>
                 </a>
 
                 <a
-                  href="https://wa.me/211920000000"
+                  href="https://wa.me/211926692952"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group flex items-center gap-3 text-sm font-medium text-slate-700 transition-colors hover:text-[#1262af]"
@@ -267,7 +318,9 @@ export default function Contact() {
                   <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-[#1262af] transition-colors group-hover:bg-[#1262af] group-hover:text-white">
                     <Phone className="h-4 w-4" />
                   </div>
-                  <span className="font-mono">+211 920 000 000</span>
+                  <span className="font-mono" dir="ltr">
+                    {t.contactInfo.phone}
+                  </span>
                 </a>
 
                 <a
@@ -277,7 +330,7 @@ export default function Contact() {
                   <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-[#1262af] transition-colors group-hover:bg-[#1262af] group-hover:text-white">
                     <Globe className="h-4 w-4" />
                   </div>
-                  <span>futuremindagency.com</span>
+                  <span dir="ltr">{t.contactInfo.website}</span>
                 </a>
               </div>
             </div>
@@ -285,15 +338,13 @@ export default function Contact() {
             {/* Value Statement */}
             <div className="border-t border-slate-200 pt-6">
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#1262af]">
-                Our Goal
+                {t.goal.tag}
               </span>
               <p className="mt-1 text-lg font-extrabold text-slate-950 sm:text-xl">
-                More visibility. More inquiries. More patients.
+                {t.goal.statement}
               </p>
             </div>
-
           </div>
-
         </div>
       </div>
     </section>

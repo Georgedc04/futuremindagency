@@ -1,10 +1,36 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { RotateCcw, Home, AlertCircle } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { useLanguage } from "@/components/LanguageProvider";
+
+export type Language = "en" | "ar";
+
+const translations = {
+  en: {
+    tag: "System Alert",
+    title: "Something Went Wrong",
+    description:
+      "An unexpected error occurred while loading this page. You can try refreshing the component or return to the homepage.",
+    tryAgain: "Try Again",
+    backHome: "Back to Home",
+    reportIssue: "Report Issue",
+    errorDigest: "Error Digest",
+  },
+  ar: {
+    tag: "تنبيه النظام",
+    title: "حدث خطأ غير متوقع",
+    description:
+      "حدث خطأ أثناء تحميل هذه الصفحة. يمكنك محاولة إعادة المحاولة أو العودة إلى الصفحة الرئيسية.",
+    tryAgain: "إعادة المحاولة",
+    backHome: "العودة للرئيسية",
+    reportIssue: "إبلاغ عن مشكلة",
+    errorDigest: "رمز الخطأ",
+  },
+};
 
 function WhatsAppIcon({ className = "h-4 w-4" }: { className?: string }) {
   return (
@@ -26,13 +52,25 @@ export default function Error({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const languageContext = useLanguage?.();
+  const [internalLanguage, setInternalLanguage] = useState<Language>("en");
+
+  const language = languageContext?.language || internalLanguage;
+  const setLanguage = languageContext?.setLanguage || setInternalLanguage;
+
+  const isArabic = language === "ar";
+  const t = translations[language] || translations.en;
+
   useEffect(() => {
     console.error(error);
   }, [error]);
 
   return (
-    <div className="flex min-h-screen flex-col justify-between bg-white text-slate-900">
-      <Navbar />
+    <div
+      dir={isArabic ? "rtl" : "ltr"}
+      className="flex min-h-screen flex-col justify-between bg-white text-slate-900 transition-all duration-200"
+    >
+      <Navbar language={language} onLanguageChange={setLanguage} />
 
       <main className="relative flex flex-1 items-center justify-center overflow-hidden px-4 py-28 sm:px-8 sm:py-36 lg:px-12">
         {/* Ambient Glow */}
@@ -44,17 +82,17 @@ export default function Error({
           {/* Top Tag */}
           <div className="inline-flex items-center gap-1.5 text-sm font-bold uppercase tracking-[0.2em] text-[#1262af]">
             <AlertCircle className="h-4 w-4" />
-            <span>System Alert</span>
+            <span>{t.tag}</span>
           </div>
 
           {/* Headline */}
           <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-5xl">
-            Something Went Wrong
+            {t.title}
           </h1>
 
           {/* Description */}
           <p className="mx-auto mt-3 max-w-md text-sm font-medium leading-relaxed text-slate-600 sm:text-base">
-            An unexpected error occurred while loading this page. You can try refreshing the component or return to the homepage.
+            {t.description}
           </p>
 
           {/* Actions */}
@@ -65,7 +103,7 @@ export default function Error({
               className="group inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#1262af] px-7 text-xs font-bold text-white shadow-lg shadow-[#1262af]/25 transition-all duration-200 hover:bg-blue-600 active:scale-95 sm:w-auto sm:text-sm"
             >
               <RotateCcw className="h-4 w-4 transition-transform duration-200 group-hover:-rotate-45" />
-              <span>Try Again</span>
+              <span>{t.tryAgain}</span>
             </button>
 
             <Link
@@ -73,30 +111,30 @@ export default function Error({
               className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-7 text-xs font-bold text-slate-800 shadow-xs transition-all duration-200 hover:border-[#1262af] hover:text-[#1262af] active:scale-95 sm:w-auto sm:text-sm"
             >
               <Home className="h-4 w-4" />
-              <span>Back to Home</span>
+              <span>{t.backHome}</span>
             </Link>
 
             <a
-              href="https://wa.me/211920000000"
+              href="https://wa.me/211926692952"
               target="_blank"
               rel="noopener noreferrer"
               className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border border-transparent bg-slate-100 px-6 text-xs font-bold text-slate-700 transition-all duration-200 hover:bg-slate-200 active:scale-95 sm:w-auto sm:text-sm"
             >
               <WhatsAppIcon className="h-4 w-4 text-[#1262af]" />
-              <span>Report Issue</span>
+              <span>{t.reportIssue}</span>
             </a>
           </div>
 
           {/* Digest Reference */}
           {error.digest && (
-            <p className="mt-8 font-mono text-[11px] text-slate-400">
-              Error Digest: {error.digest}
+            <p className="mt-8 font-mono text-[11px] text-slate-400" dir="ltr">
+              {t.errorDigest}: {error.digest}
             </p>
           )}
         </div>
       </main>
 
-      <Footer />
+      <Footer language={language} />
     </div>
   );
 }

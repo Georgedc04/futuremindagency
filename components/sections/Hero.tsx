@@ -2,11 +2,36 @@
 
 import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
-import { ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
-import Navbar from "@/components/Navbar";
+import Navbar, { Language } from "@/components/Navbar";
 
-// Authentic WhatsApp SVG Icon
+interface HeroProps {
+  language: Language;
+  onLanguageChange: (lang: Language) => void;
+}
+
+const translations = {
+  en: {
+    headline: "Helping Healthcare Businesses",
+    headlineHighlight: "Grow Online.",
+    subtitle:
+      "We help medical businesses build trust online, reach people who need care, and make appointments effortless.",
+    whatsapp: "WhatsApp Us",
+    contact: "Contact Us",
+    whatsappAria: "Chat with Future Mind Agency on WhatsApp",
+  },
+  ar: {
+    headline: "نساعد شركات الرعاية الصحية",
+    headlineHighlight: "على النمو عبر الإنترنت.",
+    subtitle:
+      "نساعد الشركات الطبية على بناء الثقة عبر الإنترنت، والوصول إلى الأشخاص الذين يحتاجون إلى الرعاية، وتسهيل حجز المواعيد.",
+    whatsapp: "تواصل معنا عبر واتساب",
+    contact: "اتصل بنا",
+    whatsappAria: "تواصل مع Future Mind Agency عبر واتساب",
+  },
+};
+
 function WhatsAppIcon({ className = "h-4 w-4" }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="currentColor">
@@ -25,8 +50,11 @@ const bgImages = [
   "https://res.cloudinary.com/jaxttczm/image/upload/f_auto,q_auto,w_1600/v1787173056/2.jpg",
 ];
 
-export default function AgencyHero() {
+export default function Hero({ language, onLanguageChange }: HeroProps) {
   const [currentBg, setCurrentBg] = useState(0);
+
+  const t = translations[language];
+  const isArabic = language === "ar";
 
   const handleNext = useCallback(() => {
     setCurrentBg((prev) => (prev + 1) % bgImages.length);
@@ -39,19 +67,12 @@ export default function AgencyHero() {
 
   return (
     <section className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden bg-white text-slate-900">
-      
-      {/* Clean, Bright Medical Background (Zero dark muddy stains) */}
+      {/* Ambient Lighting & Image Carousel */}
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-        {/* Soft diagonal ambient base */}
-        <div className="absolute inset-0 bg-gradient-to-tr from-white via-slate-50 to-blue-50/60" />
-        
-        {/* Top-Right Smooth Brand Blue Atmosphere */}
-        <div className="absolute -top-28 -right-28 h-[600px] w-[600px] rounded-full bg-[#1262af]/15 blur-3xl transform-gpu" />
-        
-        {/* Soft Radial Center-Right Glow to frame the visual cleanly */}
-        <div className="absolute top-1/3 right-10 h-[450px] w-[450px] rounded-full bg-[#1262af]/10 blur-2xl transform-gpu" />
+        <div className="absolute inset-0 bg-linear-to-tr from-white via-slate-50 to-blue-50/60" />
+        <div className="absolute -right-28 -top-28 h-150 w-150 rounded-full bg-[#1262af]/15 blur-3xl transform-gpu" />
+        <div className="absolute right-10 top-1/3 h-112.5 w-112.5 rounded-full bg-[#1262af]/10 blur-2xl transform-gpu" />
 
-        {/* Carousel Background Images with Soft Clinical Opacity */}
         {bgImages.map((src, idx) => (
           <div
             key={src}
@@ -73,53 +94,56 @@ export default function AgencyHero() {
         ))}
       </div>
 
-      {/* Navbar */}
-      <Navbar />
+      {/* Synchronized Navbar */}
+      <Navbar language={language} onLanguageChange={onLanguageChange} />
 
-      {/* Main Hero Content */}
+      {/* Main Content */}
       <div className="relative z-10 mx-auto my-auto w-full max-w-7xl px-4 py-12 sm:px-8 lg:py-16">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
-          
-          {/* Left Column: Typography & CTAs */}
-          <div className="flex flex-col justify-center text-center lg:col-span-6 lg:text-left">
-            
-      
-
-            {/* Headline */}
+          <div
+            className={`flex flex-col justify-center text-center lg:col-span-6 ${
+              isArabic ? "lg:text-right" : "lg:text-left"
+            }`}
+          >
             <h1 className="mt-4 text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] text-slate-950 sm:text-6xl lg:text-[4.1rem]">
-              Helping Healthcare Businesses{" "}
-              <span className="text-[#1262af]">Grow Online.</span>
+              {t.headline}{" "}
+              <span className="text-[#1262af]">{t.headlineHighlight}</span>
             </h1>
 
-            {/* Subtitle */}
             <p className="mx-auto mt-4 max-w-xl text-sm font-medium leading-relaxed text-slate-600 sm:text-base lg:mx-0 lg:text-lg">
-              We help medical businesses build trust online, reach people who need care, and make appointments effortless.
+              {t.subtitle}
             </p>
 
-            {/* CTA Buttons */}
-            <div className="mt-8 flex flex-col items-center justify-center gap-3.5 sm:flex-row sm:justify-center lg:justify-start">
+            <div
+              className={`mt-8 flex flex-col items-center justify-center gap-3.5 sm:flex-row sm:justify-center ${
+                isArabic ? "lg:justify-end" : "lg:justify-start"
+              }`}
+            >
               <a
-                href="https://wa.me/211920000000"
+                href="https://wa.me/211926692952"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Chat with Future Mind Agency on WhatsApp"
+                aria-label={t.whatsappAria}
                 className="group flex h-12 w-full items-center justify-center gap-2.5 rounded-full bg-[#1262af] px-7 text-sm font-bold text-white shadow-lg shadow-[#1262af]/25 transition-all duration-300 hover:bg-blue-600 active:scale-95 sm:w-auto"
               >
                 <WhatsAppIcon className="h-4 w-4 transition-transform duration-300 group-hover:scale-110" />
-                <span>WhatsApp Us</span>
+                <span>{t.whatsapp}</span>
               </a>
 
               <a
                 href="/Contact"
                 className="group flex h-12 w-full items-center justify-center gap-1.5 rounded-full border border-slate-300 bg-white/90 px-7 text-sm font-bold text-slate-800 shadow-sm backdrop-blur-md transition-all duration-300 hover:border-[#1262af] hover:bg-white hover:text-[#1262af] active:scale-95 sm:w-auto"
               >
-                <span>Contact Us</span>
-                <ArrowUpRight className="h-4 w-4 text-slate-500 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#1262af]" />
+                <span>{t.contact}</span>
+                <ArrowUpRight
+                  className={`h-4 w-4 text-slate-500 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#1262af] ${
+                    isArabic ? "-scale-x-100" : ""
+                  }`}
+                />
               </a>
             </div>
           </div>
 
-          {/* Right Column: Clean Floating Hero Graphic (No dark blobs) */}
           <div className="relative flex items-center justify-center lg:col-span-6">
             <motion.div
               animate={{ y: [0, -8, 0] }}
@@ -130,7 +154,6 @@ export default function AgencyHero() {
               }}
               className="relative flex w-full max-w-md items-center justify-center select-none sm:max-w-lg lg:max-w-none"
             >
-              {/* Pure Soft Blue Ambient Aura */}
               <div className="pointer-events-none absolute -inset-4 rounded-full bg-[#1262af]/50 blur-3xl transform-gpu" />
 
               <Image
@@ -146,11 +169,10 @@ export default function AgencyHero() {
               />
             </motion.div>
           </div>
-
         </div>
       </div>
 
-      {/* Carousel Progress Indicators */}
+      {/* Carousel Dots */}
       <div className="relative z-10 mx-auto flex w-full max-w-7xl justify-center px-4 pb-8 sm:justify-start sm:px-8">
         <div className="flex items-center gap-2">
           {bgImages.map((_, idx) => (
@@ -171,7 +193,6 @@ export default function AgencyHero() {
           ))}
         </div>
       </div>
-
     </section>
   );
 }

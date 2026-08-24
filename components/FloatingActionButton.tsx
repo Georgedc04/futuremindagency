@@ -60,7 +60,7 @@ export default function FloatingActionButton() {
           /* Persistent WhatsApp Button */
           <motion.a
             key="whatsapp-float"
-            href="https://wa.me/211920000000"
+            href="https://wa.me/211926692952"
             target="_blank"
             rel="noopener noreferrer"
             initial={{ scale: 0.5, rotate: 90, opacity: 0 }}

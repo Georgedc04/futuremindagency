@@ -1,0 +1,183 @@
+{
+  "title": "Privacy Policy",
+  "metaDescription": "Official Privacy Policy documentation for Future Mind Agency.",
+  "lastUpdated": "From Future Mind Agency • Last Updated: August 2026",
+  "lead": {
+    "agency": "Future Mind Agency",
+    "suffix": "(\"Future Mind\", \"we\", \"our\", or \"us\") respects your privacy. This Privacy Policy explains how we collect, use, store, and protect your information when you visit our website or use our services."
+  },
+  "tocTitle": "Contents",
+  "sections": [
+    {
+      "id": "information-we-collect",
+      "title": "Information We Collect",
+      "intro": "We may collect information you provide directly to us, including:",
+      "items": [
+        "Name",
+        "Email address",
+        "Phone number",
+        "Business name",
+        "Business website",
+        "Services you are interested in",
+        "Project details",
+        "Messages and other information you send to us"
+      ],
+      "secondaryIntro": "We may also automatically collect basic information such as:",
+      "secondaryItems": [
+        "IP address",
+        "Browser type",
+        "Device type",
+        "Pages visited",
+        "Website activity",
+        "General location information"
+      ]
+    },
+    {
+      "id": "how-we-use-information",
+      "title": "How We Use Your Information",
+      "intro": "We use your information to:",
+      "items": [
+        "Respond to your enquiries",
+        "Provide requested services",
+        "Prepare proposals and quotations",
+        "Communicate about projects",
+        "Schedule consultations",
+        "Improve our website and services",
+        "Understand how visitors use our website",
+        "Send service-related updates",
+        "Prevent fraud, abuse, and security issues"
+      ],
+      "outro": "We do not sell your personal information.",
+      "outroBold": true
+    },
+    {
+      "id": "website-forms",
+      "title": "Website Forms",
+      "paragraphs": [
+        "When you submit a contact, consultation, or project form, the information you provide may be used to contact you about your request.",
+        "Please do not submit sensitive medical information through our website forms."
+      ],
+      "italicSecond": true
+    },
+    {
+      "id": "cookies",
+      "title": "Cookies",
+      "intro": "Our website may use cookies and similar technologies to:",
+      "items": [
+        "Keep the website working properly",
+        "Understand website traffic",
+        "Improve user experience",
+        "Measure marketing performance"
+      ],
+      "outro": "You can control cookies through your browser settings."
+    },
+    {
+      "id": "analytics-and-marketing",
+      "title": "Analytics and Marketing",
+      "paragraphs": [
+        "We may use third-party analytics and marketing tools to understand website traffic and improve our services.",
+        "These services may collect information such as browser type, pages visited, device information, and general website activity."
+      ]
+    },
+    {
+      "id": "sharing-your-information",
+      "title": "Sharing Your Information",
+      "intro": "We may share information with trusted service providers who help us operate our business, such as:",
+      "items": [
+        "Website hosting providers",
+        "Analytics providers",
+        "Email services",
+        "Communication platforms",
+        "Payment providers",
+        "Advertising platforms"
+      ],
+      "outro": "These providers may only use information as necessary to provide their services. We may also disclose information when required by law or when necessary to protect our rights, users, or business."
+    },
+    {
+      "id": "data-security",
+      "title": "Data Security",
+      "intro": "We take reasonable technical and organizational measures to protect your information from:",
+      "items": [
+        "Unauthorized access",
+        "Loss",
+        "Misuse",
+        "Alteration",
+        "Disclosure"
+      ],
+      "outro": "However, no online system can be guaranteed to be completely secure."
+    },
+    {
+      "id": "data-retention",
+      "title": "Data Retention",
+      "paragraphs": [
+        "We keep personal information only for as long as reasonably necessary for the purposes described in this Privacy Policy, including providing services, maintaining business records, resolving disputes, and meeting legal obligations."
+      ]
+    },
+    {
+      "id": "your-rights",
+      "title": "Your Rights",
+      "intro": "Depending on applicable laws, you may have the right to:",
+      "items": [
+        "Ask what personal information we hold about you",
+        "Request correction of inaccurate information",
+        "Request deletion of your information",
+        "Withdraw consent where applicable",
+        "Ask us to stop certain communications",
+        "Object to certain uses of your information"
+      ],
+      "outro": "To make a request, contact us using the details provided below."
+    },
+    {
+      "id": "third-party-links",
+      "title": "Third-Party Links",
+      "paragraphs": [
+        "Our website may contain links to third-party websites or services. We are not responsible for the privacy practices, content, or security of those third-party websites. We recommend reviewing their privacy policies before providing personal information."
+      ]
+    },
+    {
+      "id": "childrens-privacy",
+      "title": "Children's Privacy",
+      "paragraphs": [
+        "Our website and services are intended for businesses and general audiences. We do not knowingly collect personal information from children."
+      ]
+    },
+    {
+      "id": "healthcare-information",
+      "title": "Healthcare Information",
+      "paragraphs": [
+        "Future Mind Agency provides digital marketing and technology services to healthcare businesses. We are not a healthcare provider and do not provide medical advice or treatment.",
+        "Clients should not submit patient medical records, diagnoses, medical histories, or other sensitive patient information through our public website unless specifically requested through an appropriate secure system."
+      ]
+    },
+    {
+      "id": "international-users",
+      "title": "International Users",
+      "paragraphs": [
+        "Our services and technology providers may operate in different countries. As a result, your information may be processed or stored outside your country. We take reasonable steps to ensure that information is handled securely."
+      ]
+    },
+    {
+      "id": "changes-to-this-policy",
+      "title": "Changes to This Privacy Policy",
+      "paragraphs": [
+        "We may update this Privacy Policy from time to time. When we make changes, we will update the \"Last Updated\" date at the top of this page."
+      ]
+    },
+    {
+      "id": "contact-us",
+      "title": "Contact Us",
+      "intro": "If you have questions about this Privacy Policy or how we handle your information, contact us:",
+      "isContact": true
+    }
+  ],
+  "contact": {
+    "agencyName": "Future Mind Agency",
+    "emailLabel": "Email:",
+    "email": "futuremindagency@gmail.com",
+    "phoneLabel": "Phone:",
+    "phone": "+211 926 692 952",
+    "websiteLabel": "Website:",
+    "website": "https://futuremindagency.com",
+    "websiteUrl": "https://futuremindagency.com"
+  }
+}

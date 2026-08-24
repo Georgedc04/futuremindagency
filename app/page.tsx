@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import Hero from "@/components/sections/Hero";
 import TrustBar from "@/components/sections/TrustBar";
 import Problem from "@/components/sections/Problem";
@@ -14,54 +17,59 @@ import FinalCTA from "@/components/sections/FinalCTA";
 import Footer from "@/components/Footer";
 import SocialMediaBar from "@/components/SocialMediaBar";
 
+export type Language = "en" | "ar";
+
 export default function Home() {
+  const [language, setLanguage] = useState<Language>("en");
+
   return (
-    <main>
+    <main
+      dir={language === "ar" ? "rtl" : "ltr"}
+      className="min-h-screen bg-white transition-all duration-300"
+    >
       {/* 1. First impression */}
-      <Hero />
+      <Hero language={language} onLanguageChange={setLanguage} />
 
       {/* 2. Build immediate trust */}
-      <TrustBar />
+      <TrustBar language={language} />
 
       {/* 3. Show the problem */}
-      <Problem />
+      <Problem language={language} />
 
       {/* 4. Show the transformation */}
-      <ClientGrowth />
+      <ClientGrowth language={language} />
 
       {/* 5. Explain what you do */}
-      <Services />
+      <Services  language={language}/>
 
       {/* 6. Show what they actually get */}
-      <DeliverablesShowcase />
+      <DeliverablesShowcase language={language}/>
 
       {/* 7. Show who you work with */}
-      <WhoWeHelp />
+      <WhoWeHelp language={language} />
 
       {/* 8. Explain why choose you */}
-      <WhyFutureMind />
+      <WhyFutureMind language={language} />
 
       {/* 9. Show how you work */}
-      <Process />
+      <Process language={language} />
 
       {/* 10. Show results/proof */}
-      <Results />
+      <Results language={language} />
 
       {/* 11. Introduce the agency */}
-      <About />
+      <About language={language} />
 
       {/* 12. Main contact section */}
-      <ContactUs />
+      <ContactUs language={language} />
 
       {/* SocialMediaBar */}
-      <SocialMediaBar />
-      
+      <SocialMediaBar language={language} />
+
       {/* 13. Final conversion */}
-      <FinalCTA />
-
+      <FinalCTA language={language}/>
       {/* 14. Footer */}
-      <Footer />
-
+      <Footer language={language}/>
     </main>
   );
 }

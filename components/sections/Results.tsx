@@ -10,75 +10,183 @@ import {
   TrendingUp} from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
-const practiceTypes = [
-  {
-    id: "dental",
-    tab: "Dental Clinics",
-    title: "Dental & Implant Practices",
-    growth: "+185%",
-    growthSub: "More patient inquiries",
-    before: [
-      "Slow website on phones that lost visitors immediately",
-      "Patients had to call reception just to ask about basic treatments",
-      "Empty gaps in the weekly chair schedule",
-    ],
-    after: [
-      "1-tap WhatsApp button for instant booking in seconds",
-      "Clear treatment breakdown so patients book immediately",
-      "Full calendar booked 2 weeks in advance",
-    ],
-    highlight: "Patients now book cleanings, checkups, and implants directly on WhatsApp.",
-  },
-  {
-    id: "specialist",
-    tab: "Specialist Practices",
-    title: "Medical Specialist Clinics",
-    growth: "3.2x",
-    growthSub: "More booked consultations",
-    before: [
-      "Patients couldn't find doctor background or verified reviews",
-      "Staff spent hours answering the exact same questions daily",
-      "High rate of missed visits with zero advance notice",
-    ],
-    after: [
-      "Clear doctor profile with degrees, experience, and real reviews",
-      "Quick 20-second consultation request form",
-      "Automatic SMS reminders to eliminate missed appointments",
-    ],
-    highlight: "Patients trust the doctor's expertise before even walking into the clinic.",
-  },
-  {
-    id: "family",
-    tab: "Family Clinics",
-    title: "Primary & Walk-in Clinics",
-    growth: "50+",
-    growthSub: "New patients every week",
-    before: [
-      "Didn't show up when local families searched on Google Maps",
-      "Relied only on word of mouth with unpredictable slow days",
-      "No way for families to book visits in the evening or night",
-    ],
-    after: [
-      "Top result on Google Maps for local neighborhood searches",
-      "24/7 online booking so families can schedule anytime",
-      "Direct tap-to-call button on every page",
-    ],
-    highlight: "Local families find and choose the clinic first when someone needs care.",
-  },
-];
+export type Language = "en" | "ar";
 
-export default function Results() {
+interface ResultsProps {
+  language?: Language;
+}
+
+interface PracticeType {
+  id: string;
+  tab: string;
+  title: string;
+  growth: string;
+  growthSub: string;
+  before: string[];
+  after: string[];
+  highlight: string;
+}
+
+const practiceTypesByLang: Record<Language, PracticeType[]> = {
+  en: [
+    {
+      id: "dental",
+      tab: "Dental Clinics",
+      title: "Dental & Implant Practices",
+      growth: "+185%",
+      growthSub: "More patient inquiries",
+      before: [
+        "Slow website on phones that lost visitors immediately",
+        "Patients had to call reception just to ask about basic treatments",
+        "Empty gaps in the weekly chair schedule",
+      ],
+      after: [
+        "1-tap WhatsApp button for instant booking in seconds",
+        "Clear treatment breakdown so patients book immediately",
+        "Full calendar booked 2 weeks in advance",
+      ],
+      highlight: "Patients now book cleanings, checkups, and implants directly on WhatsApp.",
+    },
+    {
+      id: "specialist",
+      tab: "Specialist Practices",
+      title: "Medical Specialist Clinics",
+      growth: "3.2x",
+      growthSub: "More booked consultations",
+      before: [
+        "Patients couldn't find doctor background or verified reviews",
+        "Staff spent hours answering the exact same questions daily",
+        "High rate of missed visits with zero advance notice",
+      ],
+      after: [
+        "Clear doctor profile with degrees, experience, and real reviews",
+        "Quick 20-second consultation request form",
+        "Automatic SMS reminders to eliminate missed appointments",
+      ],
+      highlight: "Patients trust the doctor's expertise before even walking into the clinic.",
+    },
+    {
+      id: "family",
+      tab: "Family Clinics",
+      title: "Primary & Walk-in Clinics",
+      growth: "50+",
+      growthSub: "New patients every week",
+      before: [
+        "Didn't show up when local families searched on Google Maps",
+        "Relied only on word of mouth with unpredictable slow days",
+        "No way for families to book visits in the evening or night",
+      ],
+      after: [
+        "Top result on Google Maps for local neighborhood searches",
+        "24/7 online booking so families can schedule anytime",
+        "Direct tap-to-call button on every page",
+      ],
+      highlight: "Local families find and choose the clinic first when someone needs care.",
+    },
+  ],
+  ar: [
+    {
+      id: "dental",
+      tab: "عيادات الأسنان",
+      title: "عيادات الأسنان وزراعة الأسنان",
+      growth: "+185%",
+      growthSub: "المزيد من استفسارات المرضى",
+      before: [
+        "موقع بطيء على الهواتف يفقد الزوار فوراً",
+        "اضطرار المرضى للاتصال بالاستقبال للسؤال عن العلاجات الأساسية",
+        "فراغات غير ممتلئة في جدول المواعيد الأسبوعي",
+      ],
+      after: [
+        "زر واتساب بنقرة واحدة للحجز الفوري في ثوانٍ",
+        "شرح واضح للعلاجات ليشجع المرضى على الحجز فوراً",
+        "جدول مواعيد مكتمل ومحجوز لأسبوعين مقدماً",
+      ],
+      highlight: "المرضى يحجزون الآن التنظيف والفحوصات والزراعة مباشرة عبر واتساب.",
+    },
+    {
+      id: "specialist",
+      tab: "العيادات التخصصية",
+      title: "عيادات الأطباء الاستشاريين",
+      growth: "3.2x",
+      growthSub: "المزيد من الاستشارات المؤكدة",
+      before: [
+        "صعوبة عثور المرضى على مؤهلات الطبيب أو التقييمات الموثقة",
+        "قضاء الفريق ساعات يومياً للإجابة على نفس الأسئلة المتكررة",
+        "معدل مرتفع لتغيب المرضى دون إشعار مسبق",
+      ],
+      after: [
+        "ملف تعريفي واضح للطبيب بالشهادات والخبرات والتقييمات الحقيقية",
+        "نموذج سريع لطلب الاستشارة في 20 ثانية",
+        "تذكيرات تلقائية عبر الرسائل القصيرة للحد من المواعيد الفائتة",
+      ],
+      highlight: "يثق المرضى بخبرة الطبيب حتى قبل دخولهم العيادة.",
+    },
+    {
+      id: "family",
+      tab: "عيادات طب الأسرة",
+      title: "عيادات الرعاية الأولية والزيارات الطارئة",
+      growth: "+50",
+      growthSub: "مريض جديد كل أسبوع",
+      before: [
+        "عدم الظهور عند بحث العائلات القريبة على خرائط Google",
+        "الاعتماد فقط على التوصيات الشفهية مع أيام عمل راكدة وغير متوقعة",
+        "عدم وجود طريقة تتيح للعائلات حجز المواعيد مساءً أو ليلاً",
+      ],
+      after: [
+        "النتيجة الأولى على خرائط Google لبحث العائلات في المنطقة",
+        "حجز عبر الإنترنت على مدار الساعة يتيح الحجز في أي وقت",
+        "زر اتصال مباشر بنقرة واحدة في كل صفحة",
+      ],
+      highlight: "العائلات القريبة تجد العيادة وتختارها أولاً عند الحاجة للرعاية.",
+    },
+  ],
+};
+
+const translations = {
+  en: {
+    tag: "Real Results",
+    headline: "Problems We Fix For",
+    headlineHighlight: "Clinics.",
+    subtitle: "Select a practice type to see what was holding them back and how we fixed it.",
+    verifiedOutcome: "Verified Outcome",
+    theProblems: "The Problems",
+    howWeFixedIt: "How We Fixed It",
+    clinicGrowth: "Clinic Growth",
+    whatsappAction: "Patients send quick WhatsApp messages",
+    phoneAction: "Patients call directly from their phone screen",
+    cta: "Fix This For Your Clinic",
+  },
+  ar: {
+    tag: "نتائج حقيقية",
+    headline: "مشاكل نحلها لـ",
+    headlineHighlight: "العيادات.",
+    subtitle: "اختر نوع العيادة لترى ما كان يعيق نموها وكيف قمنا بحله.",
+    verifiedOutcome: "نتائج موثقة",
+    theProblems: "المشاكل",
+    howWeFixedIt: "كيف قمنا بحلها",
+    clinicGrowth: "نمو العيادة",
+    whatsappAction: "المرضى يرسلون رسائل واتساب سريعة",
+    phoneAction: "المرضى يتصلون مباشرة من شاشة الهاتف",
+    cta: "حل هذه المشاكل لعيادتك",
+  },
+};
+
+export default function Results({ language = "en" }: ResultsProps) {
   const [activeTab, setActiveTab] = useState(0);
-  const current = practiceTypes[activeTab];
+  const isArabic = language === "ar";
+  const t = translations[language];
+  const practiceTypes = practiceTypesByLang[language];
+  const current = practiceTypes[activeTab] || practiceTypes[0];
 
   return (
     <section
       id="case-studies"
+      dir={isArabic ? "rtl" : "ltr"}
       className="relative flex min-h-screen w-full flex-col justify-center overflow-hidden bg-white px-4 py-16 sm:px-8 lg:px-12"
     >
       {/* Background Soft Glow */}
       <div className="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center">
-        <div className="h-96 w-[700px] rounded-full bg-[#1262af]/5 blur-3xl transform-gpu" />
+        <div className="h-96 w-175 rounded-full bg-[#1262af]/5 blur-3xl transform-gpu" />
       </div>
 
       <div className="mx-auto my-auto flex w-full max-w-6xl flex-col justify-center">
@@ -86,13 +194,13 @@ export default function Results() {
         {/* Section Header */}
         <div className="mx-auto mb-8 max-w-2xl text-center sm:mb-10">
           <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#1262af] sm:text-xs">
-            Real Results
+            {t.tag}
           </span>
           <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-5xl">
-            Problems We Fix For <span className="text-[#1262af]">Clinics.</span>
+            {t.headline} <span className="text-[#1262af]">{t.headlineHighlight}</span>
           </h2>
           <p className="mt-2 text-xs text-slate-600 sm:text-sm md:text-base">
-            Select a practice type to see what was holding them back and how we fixed it.
+            {t.subtitle}
           </p>
         </div>
 
@@ -144,7 +252,7 @@ export default function Results() {
                     {current.title}
                   </h3>
                   <span className="rounded-full bg-blue-50 px-2.5 py-1 text-[10px] font-bold text-[#1262af]">
-                    Verified Outcome
+                    {t.verifiedOutcome}
                   </span>
                 </div>
 
@@ -158,7 +266,7 @@ export default function Results() {
                         <X className="h-3 w-3" />
                       </div>
                       <h4 className="text-[11px] font-bold uppercase tracking-wider">
-                        The Problems
+                        {t.theProblems}
                       </h4>
                     </div>
 
@@ -179,7 +287,7 @@ export default function Results() {
                         <Check className="h-3 w-3" />
                       </div>
                       <h4 className="text-[11px] font-bold uppercase tracking-wider">
-                        How We Fixed It
+                        {t.howWeFixedIt}
                       </h4>
                     </div>
 
@@ -195,9 +303,6 @@ export default function Results() {
 
                 </div>
               </div>
-
-              {/* Bottom Key Change Note */}
-         
             </div>
 
             {/* Right Box: Matching Solid #1262af Blue Card (5 Cols) */}
@@ -207,7 +312,7 @@ export default function Results() {
 
               <div className="relative z-10">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-blue-200">
-                  Clinic Growth
+                  {t.clinicGrowth}
                 </span>
 
                 {/* Big Metric Display */}
@@ -230,14 +335,14 @@ export default function Results() {
                     <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/15 text-white">
                       <MessageCircle className="h-3.5 w-3.5" />
                     </div>
-                    <span>Patients send quick WhatsApp messages</span>
+                    <span>{t.whatsappAction}</span>
                   </div>
 
                   <div className="flex items-center gap-3 text-xs text-blue-50">
                     <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/15 text-white">
                       <Phone className="h-3.5 w-3.5" />
                     </div>
-                    <span>Patients call directly from their phone screen</span>
+                    <span>{t.phoneAction}</span>
                   </div>
                 </div>
               </div>
@@ -248,8 +353,14 @@ export default function Results() {
                   href="#contact"
                   className="group flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-white px-5 text-xs font-bold text-[#1262af] shadow-lg shadow-black/10 transition-all hover:bg-blue-50 active:scale-98 sm:text-sm"
                 >
-                  <span>Fix This For Your Clinic</span>
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                  <span>{t.cta}</span>
+                  <ArrowRight
+                    className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                      isArabic
+                        ? "rotate-180 group-hover:-translate-x-1"
+                        : "group-hover:translate-x-1"
+                    }`}
+                  />
                 </a>
               </div>
             </div>

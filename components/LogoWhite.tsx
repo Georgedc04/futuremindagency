@@ -44,7 +44,7 @@ export default function LogoWhite({
             <span className="text-sm font-bold tracking-tight text-white sm:text-[15px]">
               FUTURE MIND
             </span>
-            <span className="mt-1 text-[8.5px] font-semibold uppercase tracking-[0.22em] text-blue-400">
+            <span className="mt-1 text-[8.5px] font-semibold uppercase tracking-[0.22em] text-blue-50">
               AGENCY
             </span>
           </motion.div>

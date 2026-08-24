@@ -7,54 +7,144 @@ import {
   MapPin, 
   CalendarCheck2, 
   ArrowRight,
-  Sparkles
+  Sparkles,
+  LucideIcon
 } from "lucide-react";
 
-const steps = [
-  {
-    step: "01",
-    title: "15-Min Strategy Call",
-    timeline: "Day 1",
-    description: "We review your clinic's treatments, target patient volume, and current bottlenecks to map out a clear plan.",
-    icon: PhoneCall,
-    tag: "Discovery",
-  },
-  {
-    step: "02",
-    title: "System Buildout",
-    timeline: "Days 2–5",
-    description: "We design your phone-friendly booking system, direct WhatsApp links, and doctor profiles.",
-    icon: Layers,
-    tag: "Done-For-You",
-  },
-  {
-    step: "03",
-    title: "Google Setup & Launch",
-    timeline: "Days 6–7",
-    description: "We optimize your clinic on Google Maps so local searchers in your city find your practice first.",
-    icon: MapPin,
-    tag: "Go Live",
-  },
-  {
-    step: "04",
-    title: "Daily Patient Bookings",
-    timeline: "Ongoing",
-    description: "Patients begin scheduling consultations directly from their phones with automatic reminders.",
-    icon: CalendarCheck2,
-    tag: "Growth",
-  },
-];
+export type Language = "en" | "ar";
 
-export default function OurProcess() {
+interface OurProcessProps {
+  language?: Language;
+}
+
+interface StepItem {
+  step: string;
+  title: string;
+  timeline: string;
+  description: string;
+  icon: LucideIcon;
+  tag: string;
+}
+
+const stepsByLang: Record<Language, StepItem[]> = {
+  en: [
+    {
+      step: "01",
+      title: "15-Min Strategy Call",
+      timeline: "Day 1",
+      description:
+        "We review your clinic's treatments, target patient volume, and current bottlenecks to map out a clear plan.",
+      icon: PhoneCall,
+      tag: "Discovery",
+    },
+    {
+      step: "02",
+      title: "System Buildout",
+      timeline: "Days 2–5",
+      description:
+        "We design your phone-friendly booking system, direct WhatsApp links, and doctor profiles.",
+      icon: Layers,
+      tag: "Done-For-You",
+    },
+    {
+      step: "03",
+      title: "Google Setup & Launch",
+      timeline: "Days 6–7",
+      description:
+        "We optimize your clinic on Google Maps so local searchers in your city find your practice first.",
+      icon: MapPin,
+      tag: "Go Live",
+    },
+    {
+      step: "04",
+      title: "Daily Patient Bookings",
+      timeline: "Ongoing",
+      description:
+        "Patients begin scheduling consultations directly from their phones with automatic reminders.",
+      icon: CalendarCheck2,
+      tag: "Growth",
+    },
+  ],
+  ar: [
+    {
+      step: "01",
+      title: "مكالمة استراتيجية 15 دقيقة",
+      timeline: "اليوم 1",
+      description:
+        "نراجع خدمات عيادتك، والعدد المستهدف من المرضى، والتحديات الحالية لوضع خطة واضحة.",
+      icon: PhoneCall,
+      tag: "استكشاف",
+    },
+    {
+      step: "02",
+      title: "بناء النظام",
+      timeline: "الأيام 2–5",
+      description:
+        "نصمم نظام حجز متوافق مع الهاتف، وروابط واتساب مباشرة، وملفات تعريفية للأطباء.",
+      icon: Layers,
+      tag: "جاهز بالكامل",
+    },
+    {
+      step: "03",
+      title: "إعداد Google والإطلاق",
+      timeline: "الأيام 6–7",
+      description:
+        "نهيئ عيادتك على خرائط Google ليجد الباحثون في مدينتك عيادتك أولاً.",
+      icon: MapPin,
+      tag: "إطلاق مباشر",
+    },
+    {
+      step: "04",
+      title: "حجوزات مرضى يومية",
+      timeline: "مستمر",
+      description:
+        "يبدأ المرضى بجدولة الاستشارات مباشرة من هواتفهم مع تذكيرات تلقائية.",
+      icon: CalendarCheck2,
+      tag: "نمو",
+    },
+  ],
+};
+
+const translations = {
+  en: {
+    tag: "How It Works",
+    headline: "From First Call to",
+    headlineHighlight: "Booked Patients.",
+    subtitle: "A simple 7-day rollout with zero downtime for your clinic staff.",
+    phase: "Phase",
+    calloutTitle: "Ready to begin Step 01 for your clinic?",
+    calloutDesc:
+      "Book a free 15-minute consultation to map out your practice's digital system.",
+    calloutCta: "Start Step 01",
+  },
+  ar: {
+    tag: "كيف نعمل",
+    headline: "من المكالمة الأولى إلى",
+    headlineHighlight: "مرضى مؤكدين.",
+    subtitle: "خطة عمل بسيطة لمدة 7 أيام دون أي انقطاع لفريق عيادتك.",
+    phase: "المرحلة",
+    calloutTitle: "هل أنت مستعد لبدء الخطوة 01 لعيادتك؟",
+    calloutDesc:
+      "احجز استشارة مجانية لمدة 15 دقيقة لتحديد النظام الرقمي لعيادتك.",
+    calloutCta: "ابدأ الخطوة 01",
+  },
+};
+
+export default function OurProcess({ language = "en" }: OurProcessProps) {
+  const isArabic = language === "ar";
+  const t = translations[language];
+  const steps = stepsByLang[language];
+
   return (
     <section
       id="process"
+      dir={isArabic ? "rtl" : "ltr"}
       className="relative flex min-h-screen w-full flex-col justify-center overflow-hidden bg-white px-4 py-16 sm:px-8 lg:px-12"
     >
       {/* Background Soft Glow & Visible Logo Watermark */}
       <div className="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center overflow-hidden">
         {/* Soft Radial Ambient Glow */}
-        <div className="h-80 w-140 rounded-full bg-[#1262af]/8 blur-3xl transform-gpu sm:h-96 sm:w-[650px]" />
+        <div className="h-80 w-140 rounded-full bg-[#1262af]/8 blur-3xl transform-gpu sm:h-96 sm:w-162.5" />
 
         {/* Clear & Subtle Logo Watermark */}
         <div className="absolute flex items-center justify-center opacity-10 sm:opacity-[0.12] select-none">
@@ -75,13 +165,13 @@ export default function OurProcess() {
         {/* Section Header */}
         <div className="mx-auto mb-12 max-w-2xl text-center sm:mb-14">
           <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#1262af] sm:text-xs">
-            How It Works
+            {t.tag}
           </span>
           <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-5xl">
-            From First Call to <span className="text-[#1262af]">Booked Patients.</span>
+            {t.headline} <span className="text-[#1262af]">{t.headlineHighlight}</span>
           </h2>
           <p className="mt-3 text-xs text-slate-600 sm:text-base">
-            A simple 7-day rollout with zero downtime for your clinic staff.
+            {t.subtitle}
           </p>
         </div>
 
@@ -129,7 +219,7 @@ export default function OurProcess() {
 
                   {/* Bottom Phase Tag */}
                   <div className="mt-5 flex items-center justify-between border-t border-slate-200/60 pt-3 text-[10px] font-semibold text-slate-400 sm:text-[11px]">
-                    <span>Phase {idx + 1}</span>
+                    <span>{t.phase} {idx + 1}</span>
                     <span className="text-[#1262af]">{item.tag}</span>
                   </div>
                 </div>
@@ -139,17 +229,17 @@ export default function OurProcess() {
         </div>
 
         {/* Action Callout Card */}
-        <div className="mt-6 flex flex-col items-center justify-between gap-4 rounded-2xl border border-[#1262af]/20 bg-gradient-to-r from-blue-50/90 via-white to-blue-50/60 p-5 shadow-sm transition-all sm:flex-row sm:px-7">
+        <div className="mt-6 flex flex-col items-center justify-between gap-4 rounded-2xl border border-[#1262af]/20 bg-linear-to-r from-blue-50/90 via-white to-blue-50/60 p-5 shadow-sm transition-all sm:flex-row sm:px-7">
           <div className="flex items-center gap-3 text-center sm:text-left">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#1262af] text-white shadow-md shadow-[#1262af]/25">
               <Sparkles className="h-5 w-5" />
             </div>
             <div>
               <h4 className="text-sm font-bold text-slate-950 sm:text-base">
-                Ready to begin Step 01 for your clinic?
+                {t.calloutTitle}
               </h4>
               <p className="text-xs text-slate-600">
-                Book a free 15-minute consultation to map out your practice&apos;s digital system.
+                {t.calloutDesc}
               </p>
             </div>
           </div>
@@ -158,8 +248,14 @@ export default function OurProcess() {
             href="#contact"
             className="group inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#1262af] px-6 text-xs font-bold text-white shadow-md shadow-[#1262af]/25 transition-all hover:bg-blue-600 active:scale-95"
           >
-            <span>Start Step 01</span>
-            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+            <span>{t.calloutCta}</span>
+            <ArrowRight
+              className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                isArabic
+                  ? "rotate-180 group-hover:-translate-x-1"
+                  : "group-hover:translate-x-1"
+              }`}
+            />
           </a>
         </div>
 
